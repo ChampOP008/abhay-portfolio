@@ -102,35 +102,35 @@ export const SKILL_CATEGORIES = [
 
 export const SKILLS = [
   // Cloud & Security
-  { name: 'AWS', category: 'cloud', level: 'Core', tag: 'Cloud Platform' },
-  { name: 'Microsoft Azure', category: 'cloud', level: 'Working', tag: 'Cloud Platform' },
-  { name: 'Google Cloud (GCP)', category: 'cloud', level: 'Working', tag: 'Cloud Platform' },
-  { name: 'Linux', category: 'cloud', level: 'Core', tag: 'OS & Servers' },
-  { name: 'Wireshark', category: 'cloud', level: 'Proficient', tag: 'Network Analysis' },
+  { name: 'AWS', category: 'cloud', level: 'Core', tag: 'Cloud Platform', usage: 'SM Networks · CloudPulse AWS · Solutions Architect Associate' },
+  { name: 'Microsoft Azure', category: 'cloud', level: 'Working', tag: 'Cloud Platform', usage: 'Multi-cloud infrastructure & workload familiarity' },
+  { name: 'Google Cloud (GCP)', category: 'cloud', level: 'Working', tag: 'Cloud Platform', usage: 'Multi-cloud compute & service environments' },
+  { name: 'Linux', category: 'cloud', level: 'Core', tag: 'OS & Servers', usage: 'Server diagnostics, shell troubleshooting & monitoring' },
+  { name: 'Wireshark', category: 'cloud', level: 'Proficient', tag: 'Network Analysis', usage: 'Packet inspection & network connectivity triage' },
 
   // Frontend & Mobile
-  { name: 'Flutter', category: 'frontend', level: 'Core', tag: 'Cross-Platform' },
-  { name: 'Dart', category: 'frontend', level: 'Core', tag: 'Mobile Language' },
-  { name: 'React.js', category: 'frontend', level: 'Core', tag: 'Web UI' },
-  { name: 'Tailwind CSS', category: 'frontend', level: 'Core', tag: 'Styling' },
-  { name: 'JavaScript', category: 'frontend', level: 'Core', tag: 'Language' },
-  { name: 'HTML5 & CSS3', category: 'frontend', level: 'Core', tag: 'Web Fundamentals' },
+  { name: 'Flutter', category: 'frontend', level: 'Core', tag: 'Cross-Platform', usage: 'Car Parking App · Responsive cross-platform mobile UI' },
+  { name: 'Dart', category: 'frontend', level: 'Core', tag: 'Mobile Language', usage: 'Car Parking App state & mobile business logic' },
+  { name: 'React.js', category: 'frontend', level: 'Core', tag: 'Web UI', usage: 'Movie Ticket Booking · API Sentinel · CloudPulse · NeuraScan ML' },
+  { name: 'Tailwind CSS', category: 'frontend', level: 'Core', tag: 'Styling', usage: 'Responsive design systems & dark-mode interfaces' },
+  { name: 'JavaScript', category: 'frontend', level: 'Core', tag: 'Language', usage: 'Client-side ML math, HAR parsing & interactive web apps' },
+  { name: 'HTML5 & CSS3', category: 'frontend', level: 'Core', tag: 'Web Fundamentals', usage: 'Car Selling Management System & semantic layouts' },
 
   // Backend & Databases
-  { name: 'Java & Spring Boot', category: 'backend', level: 'Core', tag: 'Backend APIs' },
-  { name: 'Python', category: 'backend', level: 'Proficient', tag: 'Scripting & Backend' },
-  { name: 'Node.js & Express.js', category: 'backend', level: 'Proficient', tag: 'Runtime & API' },
-  { name: 'Firebase & Realtime DB', category: 'backend', level: 'Core', tag: 'BaaS & Auth' },
-  { name: 'MySQL', category: 'backend', level: 'Core', tag: 'Relational DB' },
-  { name: 'MongoDB', category: 'backend', level: 'Proficient', tag: 'NoSQL DB' },
+  { name: 'Java & Spring Boot', category: 'backend', level: 'Core', tag: 'Backend APIs', usage: 'Enterprise backend services & MCA coursework' },
+  { name: 'Python', category: 'backend', level: 'Proficient', tag: 'Scripting & Backend', usage: 'Automation scripting, data workflows & backend logic' },
+  { name: 'Node.js & Express.js', category: 'backend', level: 'Proficient', tag: 'Runtime & API', usage: 'Movie Ticket Booking System backend services' },
+  { name: 'Firebase & Realtime DB', category: 'backend', level: 'Core', tag: 'BaaS & Auth', usage: 'Car Parking App & Movie Ticket Booking auth + live sync' },
+  { name: 'MySQL', category: 'backend', level: 'Core', tag: 'Relational DB', usage: 'Car Selling Management System inventory schemas' },
+  { name: 'MongoDB', category: 'backend', level: 'Proficient', tag: 'NoSQL DB', usage: 'Document data modeling & flexible app storage' },
 
   // Tools & Soft Skills
-  { name: 'Git & GitHub', category: 'tools', level: 'Core', tag: 'Version Control' },
-  { name: 'Postman', category: 'tools', level: 'Core', tag: 'API Testing' },
-  { name: 'VS Code', category: 'tools', level: 'Core', tag: 'IDE' },
-  { name: 'Analytical Thinking', category: 'tools', level: 'Strength', tag: 'Soft Skill' },
-  { name: 'Problem Solving', category: 'tools', level: 'Strength', tag: 'Soft Skill' },
-  { name: 'Team Collaboration', category: 'tools', level: 'Strength', tag: 'Soft Skill' },
+  { name: 'Git & GitHub', category: 'tools', level: 'Core', tag: 'Version Control', usage: 'Source control & repository management (@ChampOP008)' },
+  { name: 'Postman', category: 'tools', level: 'Core', tag: 'API Testing', usage: 'REST endpoint validation & payload inspection' },
+  { name: 'VS Code', category: 'tools', level: 'Core', tag: 'IDE', usage: 'Primary development & debugging workspace' },
+  { name: 'Analytical Thinking', category: 'tools', level: 'Strength', tag: 'Soft Skill', usage: 'Diagnosing recurring cloud & operational bottlenecks' },
+  { name: 'Problem Solving', category: 'tools', level: 'Strength', tag: 'Soft Skill', usage: 'Root-cause incident resolution & workflow fixes' },
+  { name: 'Team Collaboration', category: 'tools', level: 'Strength', tag: 'Soft Skill', usage: 'Cross-functional engineering & stakeholder coordination' },
 ];
 
 export const FEATURED_PROJECTS = [
