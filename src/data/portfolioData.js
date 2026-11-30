@@ -203,19 +203,19 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'movie-ticket-booking',
-    title: 'Movie Ticket Booking System',
-    subtitle: 'Full-Stack Reservation & Showtime Platform',
-    category: 'Full-Stack · React',
+    title: 'Movie Management & Booking System',
+    subtitle: 'Full-Stack Reservation, Seat Map & Admin Panel',
+    category: 'Full-Stack · PHP + Postgres',
     accent: 'emerald',
     description:
-      'Web-based movie ticket booking platform built with ReactJS, Node.js, Firebase, and Tailwind CSS to streamline seat reservations and manage theater showtimes.',
+      'Full-stack movie ticket booking and theater management platform with interactive seat selection, user auth, and an admin panel for movies, screens, showtimes, and bookings.',
     highlights: [
-      'Built dynamic showtime selection and interactive seat reservation flows in React and Tailwind CSS.',
-      'Connected Node.js and Firebase backend services to persist bookings and improve checkout reliability.',
-      'Focused on fast loading states and responsive layout usability across desktop and mobile.',
+      'Built dynamic showtime browsing, theater schedules, and interactive seat reservation flows.',
+      'Implemented full admin CRUD for movies, poster uploads, screens, showtimes, and booking oversight.',
+      'Powered by PHP PDO with PostgreSQL relational schemas and Docker container support.',
     ],
-    techStack: ['ReactJS', 'Node.js', 'Firebase', 'Tailwind CSS'],
-    repoUrl: 'https://github.com/ChampOP008',
+    techStack: ['PHP', 'PostgreSQL', 'JavaScript', 'Docker'],
+    repoUrl: 'https://github.com/ChampOP008/movie-management-system',
     mockupType: 'cinema',
   },
   {
