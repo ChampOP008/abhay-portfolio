@@ -38,6 +38,22 @@ export const PROFILE = {
   },
 };
 
+export const ABOUT_BIO = {
+  eyebrow: 'ABOUT',
+  heading: 'A bit about me.',
+  leadDropCap: 'I',
+  paragraphOneAfterDropCap:
+    '’m an AWS Cloud Engineer and Cloud Analyst with one year of industry experience monitoring cloud workloads, troubleshooting network issues, and keeping production environments reliable. Certified as an AWS Solutions Architect – Associate and AWS Certified AI Practitioner, I focus on bridging resilient cloud architecture with clean software engineering.',
+  paragraphTwo:
+    'Currently pursuing my MCA at VIVA Institute of Technology, I build full-stack web and mobile applications using Java, Spring Boot, Python, React.js, Flutter, and Firebase. Beyond core coursework, I enjoy building practical tools across API security, AWS FinOps, and applied AI/ML—backed by Fortinet NSE and Forage cybersecurity credentials.',
+  highlights: [
+    { label: 'Primary Focus', value: 'AWS Cloud · Full-Stack · AppSec' },
+    { label: 'Core Certs', value: 'AWS SAA · AI Practitioner · Fortinet NSE' },
+    { label: 'Current Track', value: 'MCA @ VIVA Institute (2025–Present)' },
+    { label: 'Based In', value: 'Goregaon, Mumbai, India' },
+  ],
+};
+
 export const HERO_METRICS = [
   { label: 'Cloud Experience', value: '1+ Year', detail: 'SM Networks & Solutions' },
   { label: 'Multi-Cloud', value: 'AWS · Azure · GCP', detail: 'Workloads & Monitoring' },
