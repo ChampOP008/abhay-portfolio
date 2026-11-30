@@ -1,17 +1,99 @@
-# Abhay Dinesh Naik — Developer & Cloud Engineer Portfolio
+<div align="center">
 
-Interactive, responsive animated portfolio built with **React, Vite, Tailwind CSS v4, and Framer Motion**.
+# ⚡ Abhay Dinesh Naik — Developer & Cloud Portfolio
 
-## Highlights
-- Floating capsule navbar with Dark/Light mode toggle & scroll progress indicator
-- Animated multi-language greeting & interactive 3D hanging lanyard ID card
-- Filterable technical skills matrix & SM Networks Cloud Analyst experience timeline
-- Featured projects showcase (**API Sentinel**, **CloudPulse AWS**, **NeuraScan ML**, **Car Parking App**, **Movie Ticket Booking System**, **Car Selling Management System**) + live GitHub repository sync (`@ChampOP008`)
-- Online Resume viewer modal + downloadable PDF
-- Responsive animated AI Portfolio Assistant chatbot
+**AWS Cloud Engineer · Cloud Analyst · Full-Stack & Flutter Developer**
 
-## Run Locally
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animated-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![Netlify Ready](https://img.shields.io/badge/Netlify-Ready-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/)
+
+[Features](#-key-features) • [Featured Projects](#-featured-projects) • [Tech Stack](#-tech-stack) • [Project Structure](#-project-structure) • [Run Locally](#-run-locally)
+
+</div>
+
+---
+
+## 👋 Overview
+
+An interactive, fully responsive personal portfolio engineered in an **Obsidian & Emerald (`cloud.sys // v2.6`)** aesthetic with Dark/Light mode support, smooth Framer Motion physics, an online resume viewer, and a built-in AI portfolio assistant chatbot.
+
+## ✨ Key Features
+
+| Module | What It Does |
+| :--- | :--- |
+| 🪪 **Interactive 3D Lanyard ID Card** | Physics-animated hanging badge with drag-to-swing inertia and click-to-flip 3D profile summary on the back. |
+| 🌐 **Animated Multilingual Greeting** | Smoothly cycles every 2 seconds across `Namaste`, `Hello`, `Namaskar`, `Hola`, `Bonjour`, `Konnichiwa`, `Ciao`, and `Hallo`. |
+| 🌌 **Particle Constellation Hero** | Custom HTML5 Canvas particle network paired with a floating capsule navbar and scroll-progress indicator. |
+| 💼 **Experience & Filterable Skills** | Timeline highlighting Cloud Analyst experience at **SM Networks & Solutions**, plus animated category filtering across Cloud, Frontend, Backend, and Tools. |
+| 🚀 **Project Showcase + Live GitHub Sync** | Custom UI preview cards, click-to-inspect project modals, and automatic GitHub API repo sync for `@ChampOP008`. |
+| 📄 **Online Resume Viewer & PDF** | Faceted geometric Resume section with an interactive modal (`PDF` iframe + mobile-friendly `Summary View`) and one-click PDF download. |
+| 🤖 **Animated AI Portfolio Chatbot** | Floating blinking robot mascot, typing animation, quick-prompt chips, and action links for instant recruiter Q&A. |
+
+## 🚀 Featured Projects
+
+- **[API Sentinel](https://github.com/ChampOP008/api-sentinel)** — Cybersecurity API Discovery, Header Audit & Local JWT Inspector
+- **[CloudPulse AWS](https://github.com/ChampOP008/cloudpulse-aws)** — AWS FinOps Cost Estimator, Right-Sizing & IAM/Security Group Auditor
+- **[NeuraScan ML](https://github.com/ChampOP008/neurascan-ml)** — In-Browser ML Training (Logistic, Linear, K-Means) & Live Inference Studio
+- **Car Parking App** — Flutter, Dart & Firebase cross-platform real-time slot tracking app
+- **Movie Ticket Booking System** — ReactJS, Node.js, Firebase & Tailwind CSS reservation platform
+- **Car Selling Management System** — HTML, CSS, JavaScript & MySQL dealership inventory portal
+
+## 🛠 Tech Stack
+
+- **Core**: React 19, Vite 6
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/postcss`), Space Grotesk, Inter, JetBrains Mono
+- **Motion & Icons**: Framer Motion, Lucide React
+- **Hosting**: Configured for Netlify (`netlify.toml` with SPA fallback)
+
+## 📂 Project Structure
+
+```text
+abhay-portfolio/
+├── public/
+│   ├── Abhay_Dinesh_Naik_Resume.pdf
+│   └── avatar.jpg
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── ParticleCanvas.jsx
+│   │   ├── LanyardBadge.jsx
+│   │   ├── AboutExperience.jsx
+│   │   ├── SkillsMatrix.jsx
+│   │   ├── ProjectsSection.jsx
+│   │   ├── CredentialsSection.jsx
+│   │   ├── ResumeSection.jsx
+│   │   ├── ContactSection.jsx
+│   │   ├── PortfolioChatbot.jsx
+│   │   ├── ScrollToTopButton.jsx
+│   │   └── Footer.jsx
+│   ├── data/portfolioData.js
+│   ├── utils/chatbotEngine.js
+│   ├── App.jsx
+│   └── index.css
+├── netlify.toml
+└── package.json
+```
+
+## 💻 Run Locally
+
 ```bash
+git clone https://github.com/ChampOP008/abhay-portfolio.git
+cd abhay-portfolio
 npm install
 npm run dev
 ```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## 📬 Connect
+
+**Abhay Dinesh Naik** — Goregaon, Mumbai  
+📧 `nabhay858@gmail.com` · 🐙 [github.com/ChampOP008](https://github.com/ChampOP008)
