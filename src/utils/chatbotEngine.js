@@ -33,7 +33,7 @@ export function generateBotReply(rawInput) {
   // Greetings
   if (/^(hi|hello|hey|namaste|namaskar|hola|bonjour|yo|sup)\b/.test(q)) {
     return {
-      text: `Namaste! 👋 I'm Abhay's portfolio assistant. He's an AWS Cloud Engineer & Full-Stack / Flutter Developer based in Mumbai with 1 year of Cloud Analyst experience.\n\nWhat would you like to explore?`,
+      text: `Namaste! I'm Abhay's portfolio assistant. He's an AWS Cloud Engineer & Full-Stack / Flutter Developer based in Mumbai with 1 year of Cloud Analyst experience.\n\nWhat would you like to explore?`,
       actions: [
         { label: 'View Projects', href: '#projects' },
         { label: 'View Resume', href: '#resume' },

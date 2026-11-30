@@ -12,65 +12,104 @@ import {
 import { PROFILE } from '../data/portfolioData';
 import { generateBotReply, QUICK_PROMPTS } from '../utils/chatbotEngine';
 
-function AnimatedBotLogo({ size = 28 }) {
+function AnimatedBotLogo({ size = 34 }) {
   return (
     <motion.svg
       width={size}
       height={size}
-      viewBox="0 0 36 36"
+      viewBox="0 0 40 40"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      animate={{ y: [0, -1.5, 0] }}
-      transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+      animate={{ y: [0, -1.2, 0] }}
+      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
       aria-hidden="true"
     >
-      {/* Antenna Stem & Glowing Beacon */}
-      <line x1="18" y1="6.5" x2="18" y2="10.5" stroke="#06281e" strokeWidth="2.2" strokeLinecap="round" />
+      <defs>
+        <linearGradient id="aiShellGrad" x1="6" y1="8" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#34d399" />
+          <stop offset="55%" stopColor="#2dd4bf" />
+          <stop offset="100%" stopColor="#38bdf8" />
+        </linearGradient>
+        <linearGradient id="aiCoreGrad" x1="12" y1="13" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#0f2920" />
+          <stop offset="100%" stopColor="#06120e" />
+        </linearGradient>
+      </defs>
+
+      {/* Outer Orbit Halo Arc */}
       <motion.circle
-        cx="18"
-        cy="4.5"
-        r="2.4"
-        fill="#ecfdf5"
-        animate={{ scale: [1, 1.3, 1], opacity: [0.85, 1, 0.85] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        cx="20"
+        cy="20"
+        r="17.5"
+        stroke="url(#aiShellGrad)"
+        strokeOpacity="0.4"
+        strokeWidth="1.2"
+        strokeDasharray="6 4"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+        style={{ transformOrigin: '20px 20px' }}
       />
 
-      {/* Side Ear Pods */}
-      <rect x="3.5" y="16" width="3" height="7.5" rx="1.5" fill="#06281e" />
-      <rect x="29.5" y="16" width="3" height="7.5" rx="1.5" fill="#06281e" />
+      {/* Top Signal Node */}
+      <line x1="20" y1="5.5" x2="20" y2="9.5" stroke="url(#aiShellGrad)" strokeWidth="1.8" strokeLinecap="round" />
+      <motion.circle
+        cx="20"
+        cy="4.2"
+        r="2"
+        fill="#6ee7b7"
+        animate={{ scale: [1, 1.35, 1], opacity: [0.75, 1, 0.75] }}
+        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+      />
 
-      {/* Robot Head Shell */}
-      <rect x="6.5" y="10.5" width="23" height="19" rx="7" fill="#071510" stroke="#ecfdf5" strokeWidth="1.5" />
+      {/* Side Acoustic Fins */}
+      <rect x="4.5" y="16.5" width="2.4" height="7" rx="1.2" fill="url(#aiShellGrad)" />
+      <rect x="33.1" y="16.5" width="2.4" height="7" rx="1.2" fill="url(#aiShellGrad)" />
 
-      {/* Dark Visor Screen */}
-      <rect x="9.5" y="13.8" width="17" height="12.4" rx="4" fill="#0d231b" />
+      {/* Sleek Beveled AI Visor Frame */}
+      <rect
+        x="7.5"
+        y="9.5"
+        width="25"
+        height="21"
+        rx="8.5"
+        fill="url(#aiCoreGrad)"
+        stroke="url(#aiShellGrad)"
+        strokeWidth="1.8"
+      />
 
-      {/* Blinking Glowing Eyes */}
-      <motion.ellipse
-        cx="14.2"
-        cy="18.8"
+      {/* Inner Neural Screen */}
+      <rect x="10.5" y="12.5" width="19" height="15" rx="5.5" fill="#040d0a" stroke="#10b981" strokeOpacity="0.25" />
+
+      {/* Expressive Cyber Eyes (Blinking) */}
+      <motion.rect
+        x="13.8"
+        y="16.6"
+        width="3.6"
+        height="4.8"
         rx="1.8"
-        ry="2.2"
         fill="#34d399"
-        animate={{ scaleY: [1, 1, 0.12, 1, 1] }}
-        transition={{ duration: 3.6, times: [0, 0.86, 0.91, 0.96, 1], repeat: Infinity }}
+        animate={{ scaleY: [1, 1, 0.14, 1, 1] }}
+        transition={{ duration: 3.8, times: [0, 0.87, 0.91, 0.96, 1], repeat: Infinity }}
       />
-      <motion.ellipse
-        cx="21.8"
-        cy="18.8"
+      <motion.rect
+        x="22.6"
+        y="16.6"
+        width="3.6"
+        height="4.8"
         rx="1.8"
-        ry="2.2"
-        fill="#34d399"
-        animate={{ scaleY: [1, 1, 0.12, 1, 1] }}
-        transition={{ duration: 3.6, times: [0, 0.86, 0.91, 0.96, 1], repeat: Infinity }}
+        fill="#38bdf8"
+        animate={{ scaleY: [1, 1, 0.14, 1, 1] }}
+        transition={{ duration: 3.8, times: [0, 0.87, 0.91, 0.96, 1], repeat: Infinity }}
       />
 
-      {/* Friendly Smile */}
-      <path
-        d="M14.5 23C15.5 24.3 20.5 24.3 21.5 23"
-        stroke="#6ee7b7"
-        strokeWidth="1.7"
+      {/* Subtle Voice / AI Wave Bar */}
+      <motion.path
+        d="M15.5 24.2C17.2 25.4 22.8 25.4 24.5 24.2"
+        stroke="url(#aiShellGrad)"
+        strokeWidth="1.8"
         strokeLinecap="round"
+        animate={{ opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 2.2, repeat: Infinity }}
       />
     </motion.svg>
   );
@@ -210,7 +249,6 @@ export default function PortfolioChatbot() {
                 </div>
                 <div>
                   <h3 className="flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-white">
-                    <span>🤖</span>
                     Abhay Assistant
                     <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
                   </h3>
@@ -399,11 +437,10 @@ export default function PortfolioChatbot() {
               exit={{ opacity: 0, x: 10 }}
               whileHover={{ y: -2 }}
               onClick={() => setIsOpen(true)}
-              className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-slate-800 shadow-lg shadow-emerald-500/10 backdrop-blur sm:inline-flex dark:border-emerald-400/25 dark:bg-[#0d1713]/95 dark:text-emerald-300"
+              className="hidden items-center gap-2 rounded-full border border-emerald-400/35 bg-white/95 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-slate-800 shadow-lg shadow-emerald-500/10 backdrop-blur sm:inline-flex dark:border-emerald-400/30 dark:bg-[#0b1511]/95 dark:text-emerald-300"
             >
-              <span aria-hidden="true">🤖</span>
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
               <span>Ask Abhay AI</span>
-              <span aria-hidden="true">✨</span>
             </motion.button>
           )}
         </AnimatePresence>
@@ -411,17 +448,15 @@ export default function PortfolioChatbot() {
         <motion.button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          whileHover={{ scale: 1.08, rotate: isOpen ? 0 : 4 }}
-          whileTap={{ scale: 0.92 }}
+          whileHover={{ scale: 1.07 }}
+          whileTap={{ scale: 0.93 }}
           aria-label={isOpen ? 'Close portfolio chatbot' : 'Open portfolio chatbot'}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 via-teal-400 to-emerald-500 text-slate-950 shadow-xl shadow-emerald-500/35 ring-2 ring-white/90 dark:ring-[#060908]"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full border border-emerald-400/50 bg-[#08130f] text-emerald-300 shadow-xl shadow-emerald-500/30 ring-2 ring-emerald-400/20 dark:ring-[#060908]"
         >
           {!isOpen && (
             <>
-              <span className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-emerald-400/35 [animation-duration:2.6s]" />
-              <span className="pointer-events-none absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-slate-950 text-[10px] shadow dark:border-[#060908]">
-                💬
-              </span>
+              <span className="pointer-events-none absolute -inset-1 animate-ping rounded-full bg-emerald-400/20 [animation-duration:2.8s]" />
+              <span className="pointer-events-none absolute top-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-[#08130f] bg-emerald-400 shadow-sm shadow-emerald-400" />
             </>
           )}
           <AnimatePresence mode="wait" initial={false}>
@@ -433,7 +468,7 @@ export default function PortfolioChatbot() {
               transition={{ duration: 0.18 }}
               className="flex items-center justify-center"
             >
-              {isOpen ? <X className="h-5 w-5" /> : <AnimatedBotLogo size={34} />}
+              {isOpen ? <X className="h-5 w-5 text-emerald-300" /> : <AnimatedBotLogo size={40} />}
             </motion.span>
           </AnimatePresence>
         </motion.button>
