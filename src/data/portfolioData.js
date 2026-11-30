@@ -1,0 +1,273 @@
+export const PROFILE = {
+  name: 'Abhay Dinesh Naik',
+  shortName: 'Abhay Naik',
+  initials: 'AN',
+  handle: 'ChampOP008',
+  greetings: [
+    'Namaste',
+    'Hello',
+    'Namaskar',
+    'Hola',
+    'Bonjour',
+    'Konnichiwa',
+    'Ciao',
+    'Hallo',
+  ],
+  sysTag: 'cloud.sys // v2.6',
+  badgeId: 'ID: AN-2026-CLD',
+  badgeRole: 'AWS CLOUD ENGINEER',
+  avatarUrl: '/avatar.jpg',
+  roles: [
+    'AWS Cloud Engineer & Cloud Analyst',
+    'Full-Stack & Spring Boot Developer',
+    'Flutter & React App Builder',
+  ],
+  location: 'Goregaon, Mumbai - 400104',
+  email: 'nabhay858@gmail.com',
+  phone: '+91 9137124665',
+  summary:
+    'Experienced AWS Cloud Engineer with one year of industry experience at SM Networks & Solutions, currently pursuing an MCA at VIVA Institute of Technology. I engineer scalable cloud workloads, backend APIs, and responsive web & Flutter experiences from the ground up.',
+  availability: 'AVAILABLE FOR WORK',
+  resumeUrl: '/Abhay_Dinesh_Naik_Resume.pdf',
+  resumeFileName: 'Abhay_Dinesh_Naik_Resume.pdf',
+  socials: {
+    github: 'https://github.com/ChampOP008',
+    // Replace '#' with your exact LinkedIn and Credly profile URLs
+    linkedin: 'https://www.linkedin.com/search/results/all/?keywords=Abhay%20Dinesh%20Naik',
+    credly: 'https://www.credly.com/',
+  },
+};
+
+export const HERO_METRICS = [
+  { label: 'Cloud Experience', value: '1+ Year', detail: 'SM Networks & Solutions' },
+  { label: 'Multi-Cloud', value: 'AWS · Azure · GCP', detail: 'Workloads & Monitoring' },
+  { label: 'Current Degree', value: 'MCA (2025–Now)', detail: 'VIVA Institute of Technology' },
+];
+
+export const EXPERIENCE = [
+  {
+    id: 'sm-networks',
+    role: 'Cloud Analyst',
+    company: 'SM Networks & Solutions Pvt. Ltd.',
+    period: 'March 2024 – Feb 2025',
+    duration: '1 Year',
+    location: 'Mumbai, India',
+    highlights: [
+      {
+        title: 'Infrastructure & Troubleshooting',
+        description:
+          'Monitored cloud workloads and network environments, diagnosing operational and connectivity issues to maintain high system reliability and meet delivery timelines.',
+        metric: 'System Reliability',
+      },
+      {
+        title: 'Requirement Analysis & Coordination',
+        description:
+          'Collaborated with engineering teams and stakeholders to gather technical requirements, track project milestones, and ensure smooth end-to-end solution delivery.',
+        metric: 'Cross-Team Delivery',
+      },
+      {
+        title: 'Process Optimization',
+        description:
+          'Identified recurring operational bottlenecks and implemented workflow improvements that increased team efficiency and reduced deployment delays.',
+        metric: 'Faster Deployments',
+      },
+    ],
+    tags: ['AWS Cloud', 'Network Monitoring', 'Incident Triage', 'Workflow Optimization', 'Linux'],
+  },
+];
+
+export const SKILL_CATEGORIES = [
+  { id: 'all', label: 'All Skills' },
+  { id: 'cloud', label: 'Cloud & Security' },
+  { id: 'frontend', label: 'Frontend & Mobile' },
+  { id: 'backend', label: 'Backend & Databases' },
+  { id: 'tools', label: 'Tools & Soft Skills' },
+];
+
+export const SKILLS = [
+  // Cloud & Security
+  { name: 'AWS', category: 'cloud', level: 'Core', tag: 'Cloud Platform' },
+  { name: 'Microsoft Azure', category: 'cloud', level: 'Working', tag: 'Cloud Platform' },
+  { name: 'Google Cloud (GCP)', category: 'cloud', level: 'Working', tag: 'Cloud Platform' },
+  { name: 'Linux', category: 'cloud', level: 'Core', tag: 'OS & Servers' },
+  { name: 'Wireshark', category: 'cloud', level: 'Proficient', tag: 'Network Analysis' },
+
+  // Frontend & Mobile
+  { name: 'Flutter', category: 'frontend', level: 'Core', tag: 'Cross-Platform' },
+  { name: 'Dart', category: 'frontend', level: 'Core', tag: 'Mobile Language' },
+  { name: 'React.js', category: 'frontend', level: 'Core', tag: 'Web UI' },
+  { name: 'Tailwind CSS', category: 'frontend', level: 'Core', tag: 'Styling' },
+  { name: 'JavaScript', category: 'frontend', level: 'Core', tag: 'Language' },
+  { name: 'HTML5 & CSS3', category: 'frontend', level: 'Core', tag: 'Web Fundamentals' },
+
+  // Backend & Databases
+  { name: 'Java & Spring Boot', category: 'backend', level: 'Core', tag: 'Backend APIs' },
+  { name: 'Python', category: 'backend', level: 'Proficient', tag: 'Scripting & Backend' },
+  { name: 'Node.js & Express.js', category: 'backend', level: 'Proficient', tag: 'Runtime & API' },
+  { name: 'Firebase & Realtime DB', category: 'backend', level: 'Core', tag: 'BaaS & Auth' },
+  { name: 'MySQL', category: 'backend', level: 'Core', tag: 'Relational DB' },
+  { name: 'MongoDB', category: 'backend', level: 'Proficient', tag: 'NoSQL DB' },
+
+  // Tools & Soft Skills
+  { name: 'Git & GitHub', category: 'tools', level: 'Core', tag: 'Version Control' },
+  { name: 'Postman', category: 'tools', level: 'Core', tag: 'API Testing' },
+  { name: 'VS Code', category: 'tools', level: 'Core', tag: 'IDE' },
+  { name: 'Analytical Thinking', category: 'tools', level: 'Strength', tag: 'Soft Skill' },
+  { name: 'Problem Solving', category: 'tools', level: 'Strength', tag: 'Soft Skill' },
+  { name: 'Team Collaboration', category: 'tools', level: 'Strength', tag: 'Soft Skill' },
+];
+
+export const FEATURED_PROJECTS = [
+  {
+    id: 'api-sentinel',
+    title: 'API Sentinel',
+    subtitle: 'API Discovery, Header Audit & JWT Inspector',
+    category: 'Cybersecurity · React',
+    accent: 'emerald',
+    description:
+      'Defensive API surface auditor inspired by live traffic discovery tools: extracts endpoints from HAR captures, probes live CORS-enabled headers, and inspects JWT tokens client-side.',
+    highlights: [
+      'Parses browser HAR captures to discover, deduplicate, and risk-score REST/GraphQL endpoints and query parameters.',
+      'Probes live HTTPS endpoints to inspect response latency, CORS exposure, and security header posture.',
+      'Decodes JWT headers and claims 100% locally to flag weak algorithms (alg: none) and missing expiration claims.',
+    ],
+    techStack: ['React', 'Tailwind CSS', 'Framer Motion', 'OWASP API'],
+    repoUrl: 'https://github.com/ChampOP008/api-sentinel',
+    mockupType: 'security',
+  },
+  {
+    id: 'cloudpulse-aws',
+    title: 'CloudPulse AWS',
+    subtitle: 'AWS FinOps, Cost & IAM Security Analyzer',
+    category: 'AWS Cloud · FinOps',
+    accent: 'sky',
+    description:
+      'Interactive AWS workload cost estimator and Cloud Analyst diagnostics console across EC2, RDS, S3, Lambda, and NAT Gateway with IAM & Security Group auditing.',
+    highlights: [
+      'Calculates regional AWS monthly & annual spend across ap-south-1 (Mumbai), us-east-1, and eu-west-1.',
+      'Detects underutilized compute/database tiers, single-AZ RDS risks, and S3 Intelligent-Tiering savings.',
+      'Audits IAM JSON policies and Security Group rules for wildcard (*:*) permissions and 0.0.0.0/0 port exposure.',
+    ],
+    techStack: ['AWS Architecture', 'FinOps', 'React', 'IAM Audit'],
+    repoUrl: 'https://github.com/ChampOP008/cloudpulse-aws',
+    mockupType: 'aws',
+  },
+  {
+    id: 'neurascan-ml',
+    title: 'NeuraScan ML',
+    subtitle: 'In-Browser ML Training & Inference Studio',
+    category: 'AI / ML · Analytics',
+    accent: 'violet',
+    description:
+      'Interactive client-side Machine Learning playground running Gradient Descent Regression, Logistic Classification, and K-Means Clustering with live loss curves and prediction sliders.',
+    highlights: [
+      'Trains Logistic Classifier, Multivariate Linear Regression, and K-Means Clustering live in the browser.',
+      'Visualizes convergence curves, Confusion Matrix, R²/RMSE metrics, and cluster scatter plots via SVG.',
+      'Provides real-time feature inference sliders for cloud anomaly detection and cost forecasting.',
+    ],
+    techStack: ['Machine Learning', 'React', 'Gradient Descent', 'K-Means'],
+    repoUrl: 'https://github.com/ChampOP008/neurascan-ml',
+    mockupType: 'aiml',
+  },
+  {
+    id: 'car-parking-app',
+    title: 'Car Parking App',
+    subtitle: 'Real-Time Cross-Platform Mobile Solution',
+    category: 'Mobile · Flutter',
+    accent: 'sky',
+    description:
+      'Cross-platform car parking application built with Flutter, Dart, and Firebase featuring real-time authentication, live slot tracking, and intuitive navigation.',
+    highlights: [
+      'Implemented real-time user authentication and live parking slot availability updates backed by Firebase.',
+      'Designed a responsive, commuter-friendly UI that streamlined parking slot discovery and booking navigation.',
+      'Structured clean state updates for smooth performance across mobile screen sizes.',
+    ],
+    techStack: ['Flutter', 'Dart', 'Firebase', 'Realtime Auth'],
+    repoUrl: 'https://github.com/ChampOP008',
+    mockupType: 'parking',
+  },
+  {
+    id: 'movie-ticket-booking',
+    title: 'Movie Ticket Booking System',
+    subtitle: 'Full-Stack Reservation & Showtime Platform',
+    category: 'Full-Stack · React',
+    accent: 'emerald',
+    description:
+      'Web-based movie ticket booking platform built with ReactJS, Node.js, Firebase, and Tailwind CSS to streamline seat reservations and manage theater showtimes.',
+    highlights: [
+      'Built dynamic showtime selection and interactive seat reservation flows in React and Tailwind CSS.',
+      'Connected Node.js and Firebase backend services to persist bookings and improve checkout reliability.',
+      'Focused on fast loading states and responsive layout usability across desktop and mobile.',
+    ],
+    techStack: ['ReactJS', 'Node.js', 'Firebase', 'Tailwind CSS'],
+    repoUrl: 'https://github.com/ChampOP008',
+    mockupType: 'cinema',
+  },
+  {
+    id: 'car-selling-management',
+    title: 'Car Selling Management System',
+    subtitle: 'Data-Driven Vehicle Inventory & Listing Platform',
+    category: 'Web · MySQL',
+    accent: 'violet',
+    description:
+      'Web-based vehicle listing and dealership management application engineered with HTML, CSS, JavaScript, and MySQL to organize inventory and power data-driven operations.',
+    highlights: [
+      'Architected relational MySQL schemas for structured vehicle listings, pricing, and inventory status tracking.',
+      'Developed interactive client-side filtering and management views with vanilla JavaScript and CSS.',
+      'Streamlined data entry and catalog lookup workflows for dealership operations.',
+    ],
+    techStack: ['HTML', 'CSS', 'JavaScript', 'MySQL'],
+    repoUrl: 'https://github.com/ChampOP008',
+    mockupType: 'dealership',
+  },
+];
+
+export const CERTIFICATIONS = [
+  {
+    issuer: 'PwC',
+    title: 'Cyber Security Consulting Job Simulation',
+    platform: 'Forage',
+    year: '2026',
+    badge: 'Security Consulting',
+    color: 'sky',
+  },
+  {
+    issuer: 'Datacom',
+    title: 'Cyber Security Operations Job Simulation',
+    platform: 'Forage',
+    year: '2026',
+    badge: 'SecOps & Triage',
+    color: 'emerald',
+  },
+  {
+    issuer: 'Mastercard',
+    title: 'Cybersecurity Job Simulation',
+    platform: 'Forage',
+    year: '2026',
+    badge: 'Threat & Risk',
+    color: 'amber',
+  },
+];
+
+export const EDUCATION = [
+  {
+    degree: 'Master of Computer Applications (MCA)',
+    institution: 'VIVA Institute of Technology, Virar (East)',
+    period: 'Sep 2025 – Current',
+    status: 'Pursuing',
+    focus: 'Advanced Java (Spring), ADBMS, Cloud & Distributed Systems',
+  },
+  {
+    degree: 'Bachelor of Science in Information Technology (B.Sc. IT)',
+    institution: 'M. L. Dahanukar College, Mumbai',
+    period: 'Aug 2021 – March 2024',
+    status: 'Completed',
+    focus: 'Software Engineering, Networking, Databases & Web Technologies',
+  },
+];
+
+export const SPOKEN_LANGUAGES = [
+  { name: 'English', level: 'Conversational Proficiency' },
+  { name: 'Hindi', level: 'Conversational Proficiency' },
+  { name: 'Marathi', level: 'Conversational Proficiency' },
+];
