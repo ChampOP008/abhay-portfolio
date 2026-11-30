@@ -32,9 +32,8 @@ export const PROFILE = {
   resumeFileName: 'Abhay_Dinesh_Naik_Resume.pdf',
   socials: {
     github: 'https://github.com/ChampOP008',
-    // Replace '#' with your exact LinkedIn and Credly profile URLs
-    linkedin: 'https://www.linkedin.com/search/results/all/?keywords=Abhay%20Dinesh%20Naik',
-    credly: 'https://www.credly.com/',
+    linkedin: 'https://www.linkedin.com/in/abhay-naik-33',
+    credly: 'https://www.credly.com/users/abhay-naik.ce8ea9d6/badges/credly',
   },
 };
 
