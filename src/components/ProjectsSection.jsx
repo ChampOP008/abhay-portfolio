@@ -362,6 +362,40 @@ export default function ProjectsSection() {
 }
 
 function ProjectMockup({ type }) {
+  if (type === 'soc') {
+    return (
+      <div className="relative flex h-40 flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#060913] via-[#091221] to-[#061c17] p-4 text-white">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300">
+            <Shield className="h-3.5 w-3.5" />
+            CYBERGUARD · SOC v3.2
+          </span>
+          <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+            5 Modules
+          </span>
+        </div>
+        <div className="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
+          <div className="rounded-lg bg-white/5 px-2 py-1.5 text-center">
+            <p className="text-emerald-300">88/100</p>
+            <p className="text-[9px] text-slate-400">Posture</p>
+          </div>
+          <div className="rounded-lg bg-rose-500/15 px-2 py-1.5 text-center">
+            <p className="text-rose-300">4 Alerts</p>
+            <p className="text-[9px] text-slate-400">SIEM Log</p>
+          </div>
+          <div className="rounded-lg bg-sky-500/15 px-2 py-1.5 text-center">
+            <p className="text-sky-300">94% Risk</p>
+            <p className="text-[9px] text-slate-400">Phishing</p>
+          </div>
+        </div>
+        <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
+          <span>Entropy · Packets · OWASP</span>
+          <span className="text-emerald-300">Enterprise SOC</span>
+        </div>
+      </div>
+    );
+  }
+
   if (type === 'security') {
     return (
       <div className="relative flex h-40 flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#07110d] via-[#0b1813] to-[#061c14] p-4 text-white">

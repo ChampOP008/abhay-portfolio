@@ -134,6 +134,23 @@ export const SKILLS = [
 
 export const FEATURED_PROJECTS = [
   {
+    id: 'cyberguard-soc',
+    title: 'CyberGuard SOC',
+    subtitle: '5-in-1 Enterprise Threat Intelligence & AppSec Platform',
+    category: 'Cybersecurity · SOC',
+    accent: 'emerald',
+    description:
+      'Company-grade Security Operations suite unifying Password Entropy Auditing, Network Packet Inspection, ML Phishing URL Detection, OWASP Lab Scanning, and SIEM Log Intrusion Detection.',
+    highlights: [
+      'Module #46–#47: Calculates Shannon password entropy/crack times and inspects TLS/DNS/HTTP/SSH packet captures with hex & anomaly alerts.',
+      'Module #48–#49: Scores URLs with a feature-weighted ML phishing model and audits HTTP headers/HTML for OWASP Top 10 issues.',
+      'Module #50: Correlates SSH & Nginx auth logs to flag brute-force bursts, root logins, and SQLi probes with UFW blocklist export.',
+    ],
+    techStack: ['SOC / SIEM', 'OWASP Top 10', 'React', 'ML Heuristics'],
+    repoUrl: 'https://github.com/ChampOP008/cyberguard-soc',
+    mockupType: 'soc',
+  },
+  {
     id: 'api-sentinel',
     title: 'API Sentinel',
     subtitle: 'API Discovery, Header Audit & JWT Inspector',
