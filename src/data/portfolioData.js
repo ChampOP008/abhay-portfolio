@@ -148,6 +148,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['SOC / SIEM', 'OWASP Top 10', 'React', 'ML Heuristics'],
     repoUrl: 'https://github.com/ChampOP008/cyberguard-soc',
+    liveUrl: 'https://cyberguard-soc-abhay.netlify.app',
     mockupType: 'soc',
   },
   {

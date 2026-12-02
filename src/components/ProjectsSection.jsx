@@ -335,7 +335,7 @@ export default function ProjectsSection() {
                 ))}
               </div>
 
-              <div className="mt-6 flex justify-end gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+              <div className="mt-6 flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
@@ -343,6 +343,17 @@ export default function ProjectsSection() {
                 >
                   Close
                 </button>
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/15 px-4 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-400/25 dark:text-emerald-300"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Live Demo
+                  </a>
+                )}
                 <a
                   href={selectedProject.repoUrl}
                   target="_blank"
