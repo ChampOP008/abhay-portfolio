@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import AboutExperience from './components/AboutExperience';
 import SkillsMatrix from './components/SkillsMatrix';
 import ProjectsSection from './components/ProjectsSection';
+import TerminalOperations from './components/TerminalOperations';
 import CredentialsSection from './components/CredentialsSection';
 import ResumeSection from './components/ResumeSection';
 import ContactSection from './components/ContactSection';
@@ -33,6 +34,7 @@ export default function App() {
           <AboutExperience />
           <SkillsMatrix />
           <ProjectsSection />
+          <TerminalOperations />
           <CredentialsSection />
           <ResumeSection />
           <ContactSection />
