@@ -26,7 +26,7 @@ export const PROFILE = {
   email: 'nabhay858@gmail.com',
   phone: '+91 9137124665',
   summary:
-    'Experienced AWS Cloud Engineer with one year of industry experience at SM Networks & Solutions, currently pursuing an MCA at VIVA Institute of Technology. I engineer scalable cloud workloads, backend APIs, and responsive web & Flutter experiences from the ground up.',
+    'AWS Certified Solutions Architect – Associate & AI Practitioner with 1 year of production Cloud Analyst experience at SM Networks & Solutions, currently pursuing an MCA at VIVA Institute of Technology. Focused on building scalable AWS workloads, Python & TypeScript cybersecurity tools, React applications, and Java/Spring Boot services backed by Fortinet FCA & NSE 3 credentials.',
   availability: 'AVAILABLE FOR WORK',
   resumeUrl: '/Abhay_Dinesh_Naik_Resume.pdf',
   resumeFileName: 'Abhay_Dinesh_Naik_Resume.pdf',
