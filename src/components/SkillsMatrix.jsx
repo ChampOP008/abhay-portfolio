@@ -1,357 +1,480 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cloud, Code2, Cpu, Database, Layers, Radio, Sparkles, Wrench } from 'lucide-react';
-import { SKILLS, SKILL_CATEGORIES } from '../data/portfolioData';
+import {
+  Brain,
+  ChevronLeft,
+  ChevronRight,
+  Cloud,
+  Code2,
+  Cpu,
+  Layers,
+  Network,
+  ShieldAlert,
+  ShieldCheck,
+} from 'lucide-react';
 
-const LEVEL_STYLES = {
-  Core: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-  Proficient: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
-  Working: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/30',
-  Strength: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
-};
-
-const CLUSTER_META = {
-  cloud: {
-    title: 'Cloud & Security',
-    subtitle: 'Infrastructure, monitoring & network triage',
+const DOMAINS = [
+  {
+    id: 'aws-cloud',
+    index: '01',
+    shortTitle: 'Cloud & AWS',
+    title: 'AWS CLOUD & FINOPS ARCHITECTURE',
+    tagline: 'Architect. Optimize. Scale.',
+    description:
+      'Production-tested cloud engineering grounded in 1 year of Cloud Analyst operations and AWS Solutions Architect certification across resilient, cost-efficient workloads.',
     icon: Cloud,
-    accent: 'text-emerald-500 dark:text-emerald-400',
+    accent: 'emerald',
+    tools: ['AWS (EC2, RDS, S3)', 'IAM & Security Groups', 'Cloud FinOps', 'Microsoft Azure', 'Google Cloud (GCP)', 'Linux'],
+    focusAreas: [
+      'Multi-region AWS workload modeling & monthly spend optimization (ap-south-1)',
+      'IAM policy auditing for wildcard (*:*) escalation & 0.0.0.0/0 exposure',
+      'Live infrastructure health monitoring, SLA tracking & connectivity triage',
+      'AWS Well-Architected cost, availability & storage tiering engineering',
+    ],
   },
-  frontend: {
-    title: 'Frontend & Mobile',
-    subtitle: 'Cross-platform apps & responsive interfaces',
+  {
+    id: 'defensive-secops',
+    index: '02',
+    shortTitle: 'Defensive SecOps',
+    title: 'DEFENSIVE SECOPS & SIEM CORRELATION',
+    tagline: 'Detect. Correlate. Mitigate.',
+    description:
+      'Log-driven intrusion detection and blue-team incident triage mapping real server and web telemetry directly to MITRE ATT&CK techniques and firewall rules.',
+    icon: ShieldAlert,
+    accent: 'rose',
+    tools: ['Sentinel SIEM', 'Linux auth.log', 'Nginx Access Logs', 'MITRE ATT&CK', 'FortiGate 7.4', 'UFW / CEF Export'],
+    focusAreas: [
+      'SSH brute-force burst & credential-spraying correlation across IP histories',
+      'Automated MITRE ATT&CK mapping (T1110, T1078, T1190) in Python & TypeScript',
+      'Instant UFW firewall deny script & ArcSight CEF / JSONL telemetry export',
+      'Fortinet NSE / FCA perimeter hardening and SOC incident playbook triage',
+    ],
+  },
+  {
+    id: 'appsec-owasp',
+    index: '03',
+    shortTitle: 'AppSec & OWASP',
+    title: 'APPSEC, API & OWASP AUDITING',
+    tagline: 'Inspect. Harden. Verify.',
+    description:
+      'Defensive application security tooling covering OWASP Top 10 posture grading, browser HAR endpoint discovery, JWT verification, and cryptographic password auditing.',
+    icon: ShieldCheck,
+    accent: 'teal',
+    tools: ['AppShield OWASP', 'API Sentinel', 'PassVault Auditor', 'JWT Inspector', 'HAR Dissector', 'Web Crypto CSPRNG'],
+    focusAreas: [
+      'CSP, HSTS, X-Frame-Options, CORS & HttpOnly/Secure cookie auditing',
+      'DOM XSS sink detection (.innerHTML / eval) and A+ to D remediation scoring',
+      'Local JWT decoding for weak algorithms (alg: none) & missing expiration claims',
+      'Shannon entropy calculation & SOC2 / PCI-DSS 4.0 / NIST 800-63B gating',
+    ],
+  },
+  {
+    id: 'network-infra',
+    index: '04',
+    shortTitle: 'Network & PCAP',
+    title: 'NETWORKING & PACKET INSPECTION',
+    tagline: 'Capture. Dissect. Defend.',
+    description:
+      'Low-level packet analysis and network troubleshooting bridging Wireshark workflows with a custom pure-Python libpcap (.pcap) binary dissector.',
+    icon: Network,
+    accent: 'sky',
+    tools: ['Wireshark', 'NetPulse PCAP', 'Python struct', 'TCP / IPv4 / UDP', 'DNS Tunneling', 'TLSv1.3 / SSH'],
+    focusAreas: [
+      'Binary Ethernet II, IPv4, TCP flag & UDP datagram header parsing from .pcap',
+      'High-entropy subdomain scoring (Shannon > 3.4 bits) for covert DNS tunnels',
+      'Database port SYN-scan detection and cleartext HTTP login alerting',
+      'Hex & ASCII frame inspection alongside enterprise network latency diagnostics',
+    ],
+  },
+  {
+    id: 'fullstack-mobile',
+    index: '05',
+    shortTitle: 'Full-Stack & Apps',
+    title: 'FULL-STACK WEB & MOBILE ENGINEERING',
+    tagline: 'Design. Build. Deliver.',
+    description:
+      'End-to-end product development spanning React & TypeScript interfaces, Spring Boot / Node.js / PHP APIs, relational SQL databases, and Flutter mobile apps.',
     icon: Code2,
-    accent: 'text-sky-500 dark:text-sky-400',
+    accent: 'violet',
+    tools: ['React.js & Tailwind', 'TypeScript', 'Java & Spring Boot', 'Python', 'Flutter & Dart', 'Node.js / PHP', 'PostgreSQL / MySQL', 'Firebase'],
+    focusAreas: [
+      'Interactive React 19, TypeScript, Tailwind CSS v4 & Framer Motion web platforms',
+      'Backend APIs and schemas with Java Spring Boot, Node/Express & PHP PDO',
+      'Real-time Flutter mobile solutions integrated with Firebase Authentication & DB',
+      'Normalized PostgreSQL, MySQL & MongoDB inventory and booking workflows',
+    ],
   },
-  backend: {
-    title: 'Backend & Databases',
-    subtitle: 'APIs, relational schemas & real-time sync',
-    icon: Database,
-    accent: 'text-violet-500 dark:text-violet-400',
+  {
+    id: 'aiml-devops',
+    index: '06',
+    shortTitle: 'AI / ML & DevOps',
+    title: 'APPLIED AI / ML & DEVOPS AUTOMATION',
+    tagline: 'Train. Automate. Deploy.',
+    description:
+      'Client-side & Python machine learning classifiers paired with reproducible Docker containers, GitHub Actions CI pipelines, and automated cloud deployments.',
+    icon: Brain,
+    accent: 'amber',
+    tools: ['PhishGuard ML', 'NeuraScan ML', 'Docker', 'GitHub Actions', 'Git & CI/CD', 'Postman', 'Netlify'],
+    focusAreas: [
+      'Lexical URL phishing classification with Levenshtein brand typosquat scoring',
+      'In-browser Gradient Descent Regression, Logistic Classification & K-Means',
+      'Multi-stage Node + Python Dockerfiles & automated GitHub Actions unit testing',
+      'Automated production deployments across Vercel & Netlify CI workflows',
+    ],
   },
-  tools: {
-    title: 'Tools & Engineering Craft',
-    subtitle: 'Developer workflow & problem solving',
-    icon: Wrench,
-    accent: 'text-amber-500 dark:text-amber-400',
-  },
-};
+];
 
-const RADAR_SHORT = {
-  AWS: 'AWS',
-  'Microsoft Azure': 'Azure',
-  'Google Cloud (GCP)': 'GCP',
-  Linux: 'Linux',
-  Wireshark: 'Wireshark',
-  Flutter: 'Flutter',
-  Dart: 'Dart',
-  'React.js': 'React',
-  'Tailwind CSS': 'Tailwind',
-  JavaScript: 'JS',
-  'HTML5 & CSS3': 'HTML/CSS',
-  'Java & Spring Boot': 'Spring',
-  Python: 'Python',
-  'Node.js & Express.js': 'Node.js',
-  'Firebase & Realtime DB': 'Firebase',
-  MySQL: 'MySQL',
-  MongoDB: 'MongoDB',
-  'Git & GitHub': 'Git',
-  Postman: 'Postman',
-  'VS Code': 'VS Code',
-  'Analytical Thinking': 'Analysis',
-  'Problem Solving': 'Debug',
-  'Team Collaboration': 'Team',
+const ACCENT_THEMES = {
+  emerald: {
+    text: 'text-emerald-600 dark:text-emerald-400',
+    indexText: 'text-emerald-500/90 dark:text-emerald-400',
+    subhead: 'text-emerald-600 dark:text-emerald-300',
+    stroke: '#10b981',
+    glowShadow: 'drop-shadow(0 0 14px rgba(16, 185, 129, 0.65))',
+    pillBorder: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200',
+    divider: 'from-emerald-500/50',
+  },
+  rose: {
+    text: 'text-rose-600 dark:text-rose-400',
+    indexText: 'text-rose-500/90 dark:text-rose-400',
+    subhead: 'text-rose-600 dark:text-rose-300',
+    stroke: '#f43f5e',
+    glowShadow: 'drop-shadow(0 0 14px rgba(244, 63, 94, 0.65))',
+    pillBorder: 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-200',
+    divider: 'from-rose-500/50',
+  },
+  teal: {
+    text: 'text-teal-600 dark:text-teal-400',
+    indexText: 'text-teal-500/90 dark:text-teal-400',
+    subhead: 'text-teal-600 dark:text-teal-300',
+    stroke: '#14b8a6',
+    glowShadow: 'drop-shadow(0 0 14px rgba(20, 184, 166, 0.65))',
+    pillBorder: 'border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-200',
+    divider: 'from-teal-500/50',
+  },
+  sky: {
+    text: 'text-sky-600 dark:text-sky-400',
+    indexText: 'text-sky-500/90 dark:text-sky-400',
+    subhead: 'text-sky-600 dark:text-sky-300',
+    stroke: '#38bdf8',
+    glowShadow: 'drop-shadow(0 0 14px rgba(56, 189, 248, 0.65))',
+    pillBorder: 'border-sky-500/35 bg-sky-500/10 text-sky-700 dark:text-sky-200',
+    divider: 'from-sky-500/50',
+  },
+  violet: {
+    text: 'text-violet-600 dark:text-violet-400',
+    indexText: 'text-violet-500/90 dark:text-violet-400',
+    subhead: 'text-violet-600 dark:text-violet-300',
+    stroke: '#a78bfa',
+    glowShadow: 'drop-shadow(0 0 14px rgba(167, 139, 250, 0.65))',
+    pillBorder: 'border-violet-500/35 bg-violet-500/10 text-violet-700 dark:text-violet-200',
+    divider: 'from-violet-500/50',
+  },
+  amber: {
+    text: 'text-amber-600 dark:text-amber-400',
+    indexText: 'text-amber-500/90 dark:text-amber-400',
+    subhead: 'text-amber-600 dark:text-amber-300',
+    stroke: '#fbbf24',
+    glowShadow: 'drop-shadow(0 0 14px rgba(251, 191, 36, 0.65))',
+    pillBorder: 'border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-200',
+    divider: 'from-amber-500/50',
+  },
 };
 
 export default function SkillsMatrix() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [activeSkillName, setActiveSkillName] = useState('AWS');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeDomain = DOMAINS[activeIndex];
+  const theme = ACCENT_THEMES[activeDomain.accent] || ACCENT_THEMES.emerald;
+  const ActiveIcon = activeDomain.icon;
 
-  const visibleClusters = useMemo(() => {
-    const keys =
-      selectedCategory === 'all'
-        ? ['cloud', 'frontend', 'backend', 'tools']
-        : [selectedCategory];
-    return keys.map((key) => ({
-      key,
-      meta: CLUSTER_META[key],
-      items: SKILLS.filter((s) => s.category === key),
-    }));
-  }, [selectedCategory]);
-
-  // Radar nodes: up to 8 balanced skills in "all" view, or all skills in filtered category
-  const radarNodes = useMemo(() => {
-    const pool =
-      selectedCategory === 'all'
-        ? SKILLS.filter((s) =>
-            ['AWS', 'Linux', 'Wireshark', 'React.js', 'Flutter', 'Java & Spring Boot', 'Firebase & Realtime DB', 'Python'].includes(
-              s.name
-            )
-          )
-        : SKILLS.filter((s) => s.category === selectedCategory);
-
-    return pool.map((skill, idx) => {
-      const angle = (idx / pool.length) * Math.PI * 2 - Math.PI / 2;
-      const radiusPct = skill.level === 'Core' ? 28 : skill.level === 'Proficient' ? 37 : 43;
-      return {
-        ...skill,
-        short: RADAR_SHORT[skill.name] || skill.name,
-        x: 50 + Math.cos(angle) * radiusPct,
-        y: 50 + Math.sin(angle) * radiusPct,
-      };
-    });
-  }, [selectedCategory]);
-
-  const activeSkill = useMemo(
-    () => SKILLS.find((s) => s.name === activeSkillName) || SKILLS[0],
-    [activeSkillName]
-  );
-
-  const handleCategoryChange = (catId) => {
-    setSelectedCategory(catId);
-    const firstInCat = catId === 'all' ? SKILLS[0] : SKILLS.find((s) => s.category === catId);
-    if (firstInCat) setActiveSkillName(firstInCat.name);
+  const stepDomain = (delta) => {
+    setActiveIndex((prev) => (prev + delta + DOMAINS.length) % DOMAINS.length);
   };
 
   return (
     <section id="skills" className="relative py-20 sm:py-28">
+      <span id="domains" className="sr-only" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header & Filter Pills */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-xl"
-          >
-            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
-              <Layers className="h-3.5 w-3.5" />
-              Technical Arsenal
+        {/* Eyebrow Header matching reference Command Center */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="text-center"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 font-mono text-[11px] font-semibold tracking-[0.2em] uppercase">
+            <span className="text-slate-500 dark:text-zinc-500">
+              AWS SAA · AI Practitioner · Fortinet FCA
             </span>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-              Interactive cloud &amp; full-stack radar.
-            </h2>
-          </motion.div>
-
-          <div className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white/85 p-1.5 backdrop-blur dark:border-white/10 dark:bg-[#0c1210]/85">
-            {SKILL_CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat.id)}
-                  className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    active
-                      ? 'text-white dark:text-slate-950'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-zinc-300 dark:hover:text-white'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="skill-filter-pill"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 -z-0 rounded-xl bg-slate-900 dark:bg-emerald-400"
-                    />
-                  )}
-                  <span className="relative z-10">{cat.label}</span>
-                </button>
-              );
-            })}
+            <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+              <Layers className="h-3.5 w-3.5" />
+              // EXPERTISE DOMAINS
+            </span>
+            <span className="text-slate-500 dark:text-zinc-500">16 Verified Badges</span>
           </div>
-        </div>
 
-        {/* Interactive Split Layout: Left Radar + Live Inspector | Right Domain Clusters */}
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-12">
-          {/* Left 5 Cols: Animated Radar & Live Skill Inspector */}
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight uppercase text-slate-900 sm:text-5xl dark:text-white">
+            ENGINEERING{' '}
+            <span className="bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 bg-clip-text text-transparent">
+              COMMAND CENTER
+            </span>
+          </h2>
+          <p className="mx-auto mt-2.5 max-w-xl font-mono text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
+            Six core domains across AWS Cloud, Cybersecurity, Full-Stack &amp; Applied AI/ML.
+          </p>
+        </motion.div>
+
+        {/* Main Command Center Split: Left Hexagonal Orbit | Right Domain Details */}
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
+          {/* Left 6 Cols: Interactive Hexagonal Radar Orbit */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl border border-slate-200/90 bg-white/85 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-xl lg:col-span-5 dark:border-white/10 dark:bg-[#0c1210]/90 dark:shadow-black/40"
+            className="relative flex flex-col items-center justify-center lg:col-span-6"
           >
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                <Radio className="h-3.5 w-3.5 animate-pulse" />
-                STACK TELEMETRY RADAR
-              </span>
-              <span className="font-mono text-[10px] text-slate-400 dark:text-zinc-500">
-                Tap any node
-              </span>
-            </div>
-
-            {/* Concentric Radar Visualization */}
-            <div className="relative mx-auto my-5 aspect-square w-full max-w-[290px] overflow-hidden rounded-full border border-emerald-500/20 bg-slate-50/90 dark:bg-[#070d0a]">
-              {/* Concentric Orbit Rings */}
-              <div className="pointer-events-none absolute inset-[14%] rounded-full border border-dashed border-emerald-500/20" />
-              <div className="pointer-events-none absolute inset-[30%] rounded-full border border-emerald-500/20" />
-              <div className="pointer-events-none absolute inset-[46%] rounded-full border border-emerald-500/30 bg-emerald-500/10" />
-
-              {/* Crosshairs */}
-              <div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-emerald-500/15" />
-              <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-emerald-500/15" />
-
-              {/* Rotating Conic Radar Sweep */}
+            <div className="relative mx-auto h-[350px] w-[350px] sm:h-[420px] sm:w-[420px]">
+              {/* Rotating Dashed Outer Ring */}
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
-                style={{
-                  background:
-                    'conic-gradient(from 0deg, rgba(16, 185, 129, 0.24) 0deg, rgba(16, 185, 129, 0) 65deg, transparent 360deg)',
-                }}
-                className="pointer-events-none absolute inset-0 rounded-full"
+                transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
+                className="pointer-events-none absolute inset-[6%] rounded-full border border-dashed border-emerald-500/25 dark:border-emerald-400/20"
               />
 
-              {/* Center Core Emblem */}
-              <div className="pointer-events-none absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-emerald-400/40 bg-white shadow dark:bg-[#0c1612]">
-                <Cpu className="h-4 w-4 text-emerald-500" />
+              {/* Static Inner Ring */}
+              <div className="pointer-events-none absolute inset-[23%] rounded-full border border-slate-300/60 dark:border-white/10" />
+
+              {/* Center Cyber Core Hexagon / Orbit Hub */}
+              <div className="pointer-events-none absolute top-1/2 left-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-emerald-500/35 bg-white/95 shadow-lg dark:border-emerald-400/30 dark:bg-[#08100d]/95">
+                <div
+                  className="pointer-events-none absolute inset-1.5 rounded-full opacity-35"
+                  style={{
+                    backgroundImage:
+                      'radial-gradient(circle, rgba(16,185,129,0.22) 1px, transparent 1px)',
+                    backgroundSize: '8px 8px',
+                  }}
+                />
+                <Cpu className={`relative z-10 h-5 w-5 ${theme.text}`} />
+                <span className="relative z-10 mt-1.5 font-mono text-[9px] font-bold tracking-[0.18em] text-slate-700 uppercase dark:text-zinc-300">
+                  BUILD · SECURE
+                </span>
+                <span className="relative z-10 font-mono text-[8px] tracking-[0.16em] text-emerald-600 uppercase dark:text-emerald-400">
+                  SCALE
+                </span>
               </div>
 
-              {/* Interactive Radar Nodes */}
-              {radarNodes.map((node) => {
-                const isSelected = activeSkill.name === node.name;
+              {/* Radial Spoke Lines + 6 Hexagon Interactive Domain Nodes */}
+              {DOMAINS.map((domain, idx) => {
+                const angleDeg = idx * 60 - 90;
+                const angleRad = (angleDeg * Math.PI) / 180;
+                const radiusPct = 37;
+                const xPct = 50 + Math.cos(angleRad) * radiusPct;
+                const yPct = 50 + Math.sin(angleRad) * radiusPct;
+                const isActive = idx === activeIndex;
+                const nodeTheme = ACCENT_THEMES[domain.accent] || ACCENT_THEMES.emerald;
+                const IconComp = domain.icon;
+
                 return (
-                  <motion.button
-                    key={node.name}
-                    type="button"
-                    onClick={() => setActiveSkillName(node.name)}
-                    onMouseEnter={() => setActiveSkillName(node.name)}
-                    whileHover={{ scale: 1.12 }}
-                    whileTap={{ scale: 0.94 }}
-                    style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold shadow-md transition ${
-                      isSelected
-                        ? 'z-20 border-emerald-300 bg-emerald-400 text-slate-950 shadow-emerald-500/35'
-                        : 'z-10 border-slate-300/80 bg-white/95 text-slate-800 hover:border-emerald-400 dark:border-white/20 dark:bg-[#101c17] dark:text-zinc-200'
-                    }`}
-                  >
-                    {node.short}
-                  </motion.button>
+                  <div key={domain.id}>
+                    {/* Radial Connector Spoke */}
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        transform: `rotate(${angleDeg}deg)`,
+                        transformOrigin: '0% 50%',
+                      }}
+                      className={`pointer-events-none absolute top-1/2 left-1/2 h-px w-[30%] transition-colors duration-300 ${
+                        isActive ? 'bg-emerald-400/70' : 'bg-slate-300/60 dark:bg-slate-800'
+                      }`}
+                    />
+
+                    {/* Interactive Hexagon Node */}
+                    <motion.button
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => setActiveIndex(idx)}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      animate={{
+                        y: isActive ? 0 : [idx % 2 === 0 ? -3 : 3, idx % 2 === 0 ? 3 : -3, idx % 2 === 0 ? -3 : 3],
+                        scale: isActive ? 1.14 : 1,
+                      }}
+                      transition={{
+                        y: { duration: 4 + idx * 0.4, repeat: Infinity, ease: 'easeInOut' },
+                        scale: { type: 'spring', stiffness: 360, damping: 24 },
+                      }}
+                      whileHover={{ scale: 1.16 }}
+                      style={{
+                        left: `${xPct}%`,
+                        top: `${yPct}%`,
+                        filter: isActive ? nodeTheme.glowShadow : 'none',
+                      }}
+                      className="group absolute z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center focus:outline-none sm:h-28 sm:w-28"
+                    >
+                      <svg
+                        viewBox="0 0 100 100"
+                        className="absolute inset-0 h-full w-full overflow-visible"
+                        aria-hidden="true"
+                      >
+                        <polygon
+                          points="50,4 93,27 93,73 50,96 7,73 7,27"
+                          className={`transition-colors duration-300 ${
+                            isActive
+                              ? 'fill-white dark:fill-[#0a1014]'
+                              : 'fill-white/85 group-hover:fill-white dark:fill-[#090d12]/85 dark:group-hover:fill-[#0d141a]'
+                          }`}
+                          stroke={isActive ? nodeTheme.stroke : '#334155'}
+                          strokeWidth={isActive ? '2.4' : '1.2'}
+                        />
+                        {isActive && (
+                          <polygon
+                            points="50,11 87,31 87,69 50,89 13,69 13,31"
+                            fill="none"
+                            stroke={nodeTheme.stroke}
+                            strokeWidth="0.7"
+                            strokeOpacity="0.6"
+                          />
+                        )}
+                      </svg>
+
+                      <div className="relative z-10 flex flex-col items-center px-2 text-center">
+                        <span
+                          className={`font-mono text-[9px] font-bold tracking-wider ${
+                            isActive ? nodeTheme.indexText : 'text-slate-500 dark:text-zinc-400'
+                          }`}
+                        >
+                          {domain.index}
+                        </span>
+                        <IconComp
+                          className={`my-1 h-4 w-4 transition-colors ${
+                            isActive
+                              ? nodeTheme.text
+                              : 'text-slate-600 group-hover:text-slate-900 dark:text-zinc-300 dark:group-hover:text-white'
+                          }`}
+                        />
+                        <span className="font-mono text-[9px] leading-tight font-semibold text-slate-800 dark:text-slate-200">
+                          {domain.shortTitle}
+                        </span>
+                      </div>
+                    </motion.button>
+                  </div>
                 );
               })}
             </div>
 
-            {/* Live Skill Inspector Box */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSkill.name}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18 }}
-                className="rounded-2xl border border-emerald-500/25 bg-slate-50/90 p-4 dark:border-emerald-400/20 dark:bg-black/45"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-emerald-500" />
-                    <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
-                      {activeSkill.name}
-                    </h3>
-                  </div>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
-                      LEVEL_STYLES[activeSkill.level] || LEVEL_STYLES.Core
-                    }`}
-                  >
-                    {activeSkill.level}
-                  </span>
-                </div>
-                <p className="mt-1 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-                  {activeSkill.tag}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-300">
-                  {activeSkill.usage}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
-
-          {/* Right 7 Cols: Categorized Domain Cluster Bento Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            <AnimatePresence mode="popLayout">
-              {visibleClusters.map((cluster) => {
-                const Icon = cluster.meta.icon;
+            {/* Mobile/Quick Selector Strip */}
+            <div className="mt-4 flex flex-wrap justify-center gap-1.5 sm:gap-2">
+              {DOMAINS.map((domain, idx) => {
+                const isActive = idx === activeIndex;
                 return (
-                  <motion.div
-                    key={cluster.key}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.24 }}
-                    className={`rounded-3xl border border-slate-200/90 bg-white/85 p-5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0c1210]/85 ${
-                      visibleClusters.length === 1 ? 'sm:col-span-2' : ''
+                  <button
+                    key={domain.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition ${
+                      isActive
+                        ? 'border-emerald-400/60 bg-emerald-400/15 text-emerald-700 dark:text-emerald-300'
+                        : 'border-slate-200 bg-white/75 text-slate-600 hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-400 dark:hover:text-white'
                     }`}
                   >
-                    <div className="flex items-center gap-3 border-b border-slate-200/80 pb-3.5 dark:border-white/10">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-white/5">
-                        <Icon className={`h-4 w-4 ${cluster.meta.accent}`} />
-                      </span>
-                      <div>
-                        <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                          {cluster.meta.title}
-                        </h3>
-                        <p className="font-mono text-[10px] text-slate-500 dark:text-zinc-400">
-                          {cluster.meta.subtitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {cluster.items.map((skill) => {
-                        const isSelected = activeSkill.name === skill.name;
-                        return (
-                          <motion.button
-                            key={skill.name}
-                            type="button"
-                            whileHover={{ y: -2 }}
-                            whileTap={{ scale: 0.96 }}
-                            onClick={() => setActiveSkillName(skill.name)}
-                            onMouseEnter={() => setActiveSkillName(skill.name)}
-                            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                              isSelected
-                                ? 'border-emerald-400 bg-emerald-400/20 text-emerald-700 shadow-sm dark:text-emerald-200'
-                                : 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-emerald-400/50 dark:border-white/10 dark:bg-black/40 dark:text-zinc-200'
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                isSelected ? 'bg-emerald-400' : 'bg-slate-400 dark:bg-zinc-500'
-                              }`}
-                            />
-                            <span>{skill.name}</span>
-                          </motion.button>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
+                    {domain.index} · {domain.shortTitle}
+                  </button>
                 );
               })}
+            </div>
+          </motion.div>
+
+          {/* Right 6 Cols: Domain Details Inspector Panel */}
+          <div className="lg:col-span-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeDomain.id}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-3xl border border-slate-200/90 bg-white/85 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-[#090d12]/90 dark:shadow-black/50"
+              >
+                {/* Header Row: Large Index + DOMAIN DETAILS + Steppers */}
+                <div className="flex items-center justify-between gap-4">
+                  <span className={`font-display text-4xl font-extrabold tracking-tight ${theme.indexText}`}>
+                    {activeDomain.index}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-slate-500 uppercase dark:text-zinc-500">
+                      DOMAIN DETAILS [{activeDomain.index}/06]
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => stepDomain(-1)}
+                      aria-label="Previous expertise domain"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-emerald-400 dark:border-white/10 dark:text-zinc-300 dark:hover:border-emerald-400"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => stepDomain(1)}
+                      aria-label="Next expertise domain"
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:border-emerald-400 dark:border-white/10 dark:text-zinc-300 dark:hover:border-emerald-400"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Title, Tagline, Description */}
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight uppercase text-slate-900 dark:text-white">
+                  {activeDomain.title}
+                </h3>
+                <p className={`mt-1 font-mono text-xs font-semibold ${theme.subhead}`}>
+                  {activeDomain.tagline}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">
+                  {activeDomain.description}
+                </p>
+
+                {/* Divider + Tools & Technologies Pills */}
+                <div className={`mt-5 h-px w-full bg-gradient-to-r ${theme.divider} to-transparent`} />
+                <div className="mt-4">
+                  <p className={`font-mono text-[11px] font-semibold tracking-[0.16em] uppercase ${theme.subhead}`}>
+                    Tools &amp; Technologies
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {activeDomain.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className={`rounded-md border px-2.5 py-1 font-mono text-xs font-medium ${theme.pillBorder}`}
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Divider + Key Focus Areas */}
+                <div className={`mt-5 h-px w-full bg-gradient-to-r ${theme.divider} to-transparent`} />
+                <div className="mt-4">
+                  <p className={`font-mono text-[11px] font-semibold tracking-[0.16em] uppercase ${theme.subhead}`}>
+                    Key Focus Areas
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {activeDomain.focusAreas.map((area) => (
+                      <li
+                        key={area}
+                        className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-zinc-200"
+                      >
+                        <ActiveIcon className={`mt-0.5 h-4 w-4 shrink-0 ${theme.text}`} />
+                        <span>{area}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
             </AnimatePresence>
           </div>
-        </div>
-
-        {/* Continuous Horizontal Stack Ticker Ribbon */}
-        <div className="relative mt-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/70 py-3 dark:border-white/10 dark:bg-[#0a100e]/80">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-slate-50 to-transparent dark:from-[#060908]" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-slate-50 to-transparent dark:from-[#060908]" />
-          <motion.div
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-            className="flex w-max items-center gap-6 px-4"
-          >
-            {[...SKILLS, ...SKILLS].map((skill, idx) => (
-              <span
-                key={`${skill.name}-${idx}`}
-                className="inline-flex shrink-0 items-center gap-2 font-mono text-xs text-slate-600 dark:text-zinc-400"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
-                {skill.name}
-              </span>
-            ))}
-          </motion.div>
         </div>
       </div>
     </section>

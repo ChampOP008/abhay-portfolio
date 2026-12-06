@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { id: 'projects', label: 'Projects' },
   { id: 'terminal', label: 'Terminal' },
   { id: 'credentials', label: 'Education' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'skills', label: 'Domains' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
