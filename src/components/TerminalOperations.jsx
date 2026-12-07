@@ -125,7 +125,7 @@ function resolveCommandOutput(rawInput) {
   if (cmd === 'socials' || cmd === 'contact') {
     return [
       { kind: 'heading', text: 'Direct Profiles & Links:' },
-      { kind: 'linkRow', label: 'Portfolio', href: 'https://abhay-naik-0801.netlify.app', sub: 'Live Netlify' },
+      { kind: 'linkRow', label: 'Portfolio', href: 'https://abhay-naik-portfolio.netlify.app', sub: 'Live Netlify' },
       { kind: 'linkRow', label: 'GitHub', href: PROFILE.socials.github, sub: '@ChampOP008' },
       { kind: 'linkRow', label: 'LinkedIn', href: PROFILE.socials.linkedin, sub: 'abhay-naik-33a544283' },
       { kind: 'linkRow', label: 'Email', href: `mailto:${PROFILE.email}`, sub: PROFILE.email },
