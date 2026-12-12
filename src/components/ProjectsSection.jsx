@@ -19,6 +19,7 @@ import {
   KeyRound,
   Layers,
   Link2,
+  Maximize2,
   Network,
   ParkingSquare,
   Pause,
@@ -100,6 +101,8 @@ export default function ProjectsSection() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [lightboxProject, setLightboxProject] = useState(null);
+  const [imgFailed, setImgFailed] = useState({});
   const [githubRepos, setGithubRepos] = useState([]);
   const [githubStatus, setGithubStatus] = useState('loading');
 
@@ -131,12 +134,12 @@ export default function ProjectsSection() {
   };
 
   useEffect(() => {
-    if (!isPlaying || isHovered || selectedProject || visibleProjects.length <= 1) return;
+    if (!isPlaying || isHovered || selectedProject || lightboxProject || visibleProjects.length <= 1) return;
     const timer = setInterval(() => {
       goToSlide(safeIndex + 1, 1);
     }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
-  }, [isPlaying, isHovered, selectedProject, visibleProjects.length, safeIndex, goToSlide]);
+  }, [isPlaying, isHovered, selectedProject, lightboxProject, visibleProjects.length, safeIndex, goToSlide]);
 
   useEffect(() => {
     let active = true;
@@ -168,15 +171,16 @@ export default function ProjectsSection() {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
-      } else if (!selectedProject && e.key === 'ArrowRight') {
+        setLightboxProject(null);
+      } else if (!selectedProject && !lightboxProject && e.key === 'ArrowRight') {
         goToSlide(safeIndex + 1, 1);
-      } else if (!selectedProject && e.key === 'ArrowLeft') {
+      } else if (!selectedProject && !lightboxProject && e.key === 'ArrowLeft') {
         goToSlide(safeIndex - 1, -1);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedProject, safeIndex, goToSlide]);
+  }, [selectedProject, lightboxProject, safeIndex, goToSlide]);
 
   return (
     <section id="projects" className="relative py-20 sm:py-28">
@@ -250,7 +254,7 @@ export default function ProjectsSection() {
               {currentProject.liveUrl && (
                 <span className="hidden items-center gap-1.5 font-mono text-[11px] text-emerald-600 sm:inline-flex dark:text-emerald-400">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                  Live on Netlify
+                  {currentProject.liveUrl.includes('onrender.com') ? 'Live on Render' : 'Live on Netlify'}
                 </span>
               )}
             </div>
@@ -286,7 +290,7 @@ export default function ProjectsSection() {
 
           {/* Animated Auto-Advance Timer Strip */}
           <div className="relative z-10 h-1 w-full bg-slate-200/70 dark:bg-slate-800/80">
-            {isPlaying && !isHovered && !selectedProject && (
+            {isPlaying && !isHovered && !selectedProject && !lightboxProject && (
               <motion.div
                 key={`${activeFilter}-${safeIndex}`}
                 initial={{ width: '0%' }}
@@ -309,10 +313,66 @@ export default function ProjectsSection() {
                 exit="exit"
                 className="grid items-stretch gap-7 lg:grid-cols-12"
               >
-                {/* Left Showcase Visual Stage */}
+                {/* Left Showcase Visual Stage: Dashboard Browser Screen Preview */}
                 <div className="flex flex-col justify-between gap-4 lg:col-span-6">
-                  <div className="group relative flex-1 overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-950/90 p-2 shadow-inner dark:border-slate-800">
-                    <ProjectMockup type={currentProject.mockupType} tall />
+                  <div className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-[#070b12] shadow-xl dark:border-slate-700/80">
+                    {/* Browser Window Header Bar */}
+                    <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#0d131f] px-3.5 py-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-rose-500/90" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/90" />
+                      </div>
+                      <span className="max-w-[230px] truncate rounded-md bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-slate-300 sm:max-w-[290px]">
+                        {(currentProject.liveUrl || currentProject.repoUrl).replace(/^https?:\/\//, '')}
+                      </span>
+                      {currentProject.imageUrl && !imgFailed[currentProject.id] ? (
+                        <button
+                          type="button"
+                          onClick={() => setLightboxProject(currentProject)}
+                          aria-label={`Expand ${currentProject.title} dashboard preview`}
+                          title="Expand screenshot"
+                          className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] text-slate-400 transition hover:bg-white/10 hover:text-white"
+                        >
+                          <Maximize2 className="h-3 w-3" />
+                        </button>
+                      ) : (
+                        <span className="w-4" />
+                      )}
+                    </div>
+
+                    {/* Real Dashboard Screen or Interactive Fallback */}
+                    {currentProject.imageUrl && !imgFailed[currentProject.id] ? (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxProject(currentProject)}
+                        aria-label={`Inspect full screenshot of ${currentProject.title}`}
+                        className="relative flex-1 cursor-zoom-in overflow-hidden bg-[#060a10] text-left focus:outline-none"
+                      >
+                        <img
+                          src={currentProject.imageUrl}
+                          alt={`${currentProject.title} dashboard screen`}
+                          loading="eager"
+                          onError={() =>
+                            setImgFailed((prev) => ({ ...prev, [currentProject.id]: true }))
+                          }
+                          className="aspect-[16/10] h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                          <span className="font-mono text-[11px] font-semibold text-emerald-300">
+                            Dashboard Screen · {currentProject.title}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-white/20 bg-slate-900/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-white">
+                            <Maximize2 className="h-3 w-3" />
+                            Expand
+                          </span>
+                        </div>
+                      </button>
+                    ) : (
+                      <div className="p-2">
+                        <ProjectMockup type={currentProject.mockupType} tall />
+                      </div>
+                    )}
                   </div>
 
                   {/* Quick Tech Tags Strip */}
@@ -367,7 +427,9 @@ export default function ProjectsSection() {
                         className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold shadow-lg transition hover:-translate-y-0.5 ${currentAccent.btn}`}
                       >
                         <Globe className="h-4 w-4" />
-                        Open Live Netlify App
+                        {currentProject.liveUrl.includes('onrender.com')
+                          ? 'Open Live App'
+                          : 'Open Live Netlify App'}
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
@@ -601,7 +663,9 @@ export default function ProjectsSection() {
                     className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/15 px-4 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-400/25 dark:text-emerald-300"
                   >
                     <Globe className="h-4 w-4" />
-                    Open Live Netlify App
+                    {selectedProject.liveUrl.includes('onrender.com')
+                      ? 'Open Live App'
+                      : 'Open Live Netlify App'}
                   </a>
                 )}
                 <a
@@ -613,6 +677,65 @@ export default function ProjectsSection() {
                   <Github className="h-4 w-4" />
                   View on GitHub
                 </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Dashboard Screenshot Lightbox Modal */}
+      <AnimatePresence>
+        {lightboxProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-md sm:p-6"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-slate-700/80 bg-[#080d16] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 bg-[#0d1420] px-4 py-3">
+                <div>
+                  <h4 className="font-display text-sm font-bold text-white sm:text-base">
+                    {lightboxProject.title}
+                  </h4>
+                  <p className="font-mono text-[11px] text-slate-400">{lightboxProject.subtitle}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  {lightboxProject.liveUrl && (
+                    <a
+                      href={lightboxProject.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 font-mono text-xs font-bold text-slate-950 transition hover:bg-emerald-300"
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      Open Live
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setLightboxProject(null)}
+                    aria-label="Close screenshot lightbox"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 transition hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+              <div className="max-h-[82vh] overflow-auto bg-[#060a10] p-2 sm:p-4">
+                <img
+                  src={lightboxProject.imageUrl}
+                  alt={`${lightboxProject.title} full dashboard view`}
+                  className="mx-auto w-full rounded-xl border border-white/10 shadow-xl"
+                />
               </div>
             </motion.div>
           </motion.div>

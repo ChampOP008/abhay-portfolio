@@ -159,6 +159,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['AWS ECS Fargate', 'Terraform', 'Docker', 'GitHub Actions', 'Java 17 · Spring Boot'],
     repoUrl: 'https://github.com/ChampOP008/ecs-fargate-springboot-cicd',
+    imageUrl: '/projects/ecs-fargate-springboot-cicd.png',
     mockupType: 'ecs',
   },
   {
@@ -177,6 +178,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['Terraform Modules', 'VPC · ALB · ASG', 'RDS Multi-AZ', 'CloudWatch', 'Checkov'],
     repoUrl: 'https://github.com/ChampOP008/aws-3tier-ha-terraform',
+    imageUrl: '/projects/aws-3tier-ha-terraform.png',
     mockupType: 'threetier',
   },
   {
@@ -195,6 +197,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['AWS Lambda', 'EventBridge', 'DynamoDB', 'Python · boto3', 'Terraform'],
     repoUrl: 'https://github.com/ChampOP008/aws-cost-security-guardian',
+    imageUrl: '/projects/aws-cost-security-guardian.png',
     mockupType: 'guardian',
   },
   {
@@ -214,6 +217,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['AWS Architecture', 'FinOps', 'React', 'IAM Audit'],
     repoUrl: 'https://github.com/ChampOP008/cloudpulse-aws',
     liveUrl: 'https://cloudpulse-aws-abhay.netlify.app',
+    imageUrl: '/projects/cloudpulse-aws.png',
     mockupType: 'aws',
   },
   {
@@ -233,6 +237,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['Node.js 22', 'SSE', 'MITRE ATT&CK', 'Leaflet', 'PowerShell'],
     repoUrl: 'https://github.com/ChampOP008/mini-soc-web',
     liveUrl: 'https://mini-soc-web.onrender.com',
+    imageUrl: '/projects/mini-soc-web.png',
     mockupType: 'minisoc',
   },
   {
@@ -252,6 +257,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['SOC / SIEM', 'OWASP Top 10', 'React', 'ML Heuristics'],
     repoUrl: 'https://github.com/ChampOP008/cyberguard-soc',
     liveUrl: 'https://cyberguard-soc-abhay.netlify.app',
+    imageUrl: '/projects/cyberguard-soc.png',
     mockupType: 'soc',
   },
   {
@@ -271,6 +277,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['TypeScript', 'Python', 'React', 'Web Crypto', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/passvault-auditor',
     liveUrl: 'https://passvault-auditor-abhay.netlify.app',
+    imageUrl: '/projects/passvault-auditor.png',
     mockupType: 'passvault',
   },
   {
@@ -290,6 +297,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['Python', 'TypeScript', 'Wireshark / PCAP', 'React', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/netpulse-packet-analyzer',
     liveUrl: 'https://netpulse-analyzer-abhay.netlify.app',
+    imageUrl: '/projects/netpulse-packet-analyzer.png',
     mockupType: 'netpulse',
   },
   {
@@ -309,6 +317,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['Python', 'TypeScript', 'Machine Learning', 'React', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/phishguard-ml',
     liveUrl: 'https://phishguard-ml-abhay.netlify.app',
+    imageUrl: '/projects/phishguard-ml.png',
     mockupType: 'phishguard',
   },
   {
@@ -328,6 +337,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['TypeScript', 'Python', 'OWASP Top 10', 'React', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/owasp-lab-scanner',
     liveUrl: 'https://owasp-scanner-abhay.netlify.app',
+    imageUrl: '/projects/owasp-lab-scanner.png',
     mockupType: 'owasp',
   },
   {
@@ -347,6 +357,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['Python', 'TypeScript', 'Linux SIEM', 'MITRE ATT&CK', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/sentinel-siem-ids',
     liveUrl: 'https://sentinel-siem-abhay.netlify.app',
+    imageUrl: '/projects/sentinel-siem-ids.png',
     mockupType: 'siem',
   },
   {
@@ -366,6 +377,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['React', 'Tailwind CSS', 'Framer Motion', 'OWASP API'],
     repoUrl: 'https://github.com/ChampOP008/api-sentinel',
     liveUrl: 'https://api-sentinel-abhay.netlify.app',
+    imageUrl: '/projects/api-sentinel.png',
     mockupType: 'security',
   },
   {
@@ -385,6 +397,7 @@ export const FEATURED_PROJECTS = [
     techStack: ['Machine Learning', 'React', 'Gradient Descent', 'K-Means'],
     repoUrl: 'https://github.com/ChampOP008/neurascan-ml',
     liveUrl: 'https://neurascan-ml-abhay.netlify.app',
+    imageUrl: '/projects/neurascan-ml.png',
     mockupType: 'aiml',
   },
   {
@@ -403,6 +416,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['PHP', 'PostgreSQL', 'JavaScript', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/movie-management-system',
+    imageUrl: '/projects/movie-ticket-booking.png',
     mockupType: 'cinema',
   },
   {
@@ -421,6 +435,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['Flutter', 'Dart', 'Firebase', 'Realtime Auth'],
     repoUrl: 'https://github.com/ChampOP008',
+    imageUrl: '/projects/car-parking-app.png',
     mockupType: 'parking',
   },
   {
@@ -439,6 +454,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'MySQL'],
     repoUrl: 'https://github.com/ChampOP008',
+    imageUrl: '/projects/car-selling-management.png',
     mockupType: 'dealership',
   },
 ];
