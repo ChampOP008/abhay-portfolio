@@ -110,7 +110,7 @@ function resolveCommandOutput(rawInput) {
       { kind: 'text', text: 'Cloud     : AWS (SAA / EC2 / RDS / S3 / IAM / FinOps), Azure, GCP' },
       { kind: 'text', text: 'Security  : SIEM / auth.log, OWASP Top 10, Wireshark / PCAP, Linux' },
       { kind: 'text', text: 'Languages : Python, TypeScript, JavaScript, Java, Dart, SQL, PHP' },
-      { kind: 'text', text: 'Stack     : React.js, Tailwind, Spring Boot, Node.js, Flutter, PostgreSQL, Docker' },
+      { kind: 'text', text: 'Stack     : AWS, Terraform, Docker, ECS, Lambda, GitHub Actions, Spring Boot, Python, React.js' },
     ];
   }
 

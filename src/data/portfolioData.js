@@ -18,16 +18,22 @@ export const PROFILE = {
   badgeRole: 'AWS CLOUD ENGINEER',
   avatarUrl: '/avatar.jpg',
   roles: [
-    'AWS Cloud Engineer & Cloud Analyst',
-    'Full-Stack & Spring Boot Developer',
-    'Flutter & React App Builder',
+    'AWS Cloud Engineer',
+    'Cloud & DevOps · Terraform · CI/CD',
+    'Java Spring Boot Developer',
   ],
   location: 'Goregaon, Mumbai - 400104',
   email: 'nabhay858@gmail.com',
   phone: '+91 9137124665',
   summary:
-    'AWS Certified Solutions Architect – Associate & AI Practitioner with 1 year of production Cloud Analyst experience at SM Networks & Solutions, currently pursuing an MCA at VIVA Institute of Technology. Focused on building scalable AWS workloads, Python & TypeScript cybersecurity tools, React applications, and Java/Spring Boot services backed by Fortinet FCA & NSE 3 credentials.',
-  availability: 'AVAILABLE FOR WORK',
+    'AWS Certified Solutions Architect – Associate with 1 year as a Cloud Analyst at SM Networks & Solutions. I build and automate AWS infrastructure with Terraform, Docker, ECS, Lambda and GitHub Actions, and write the Java/Spring Boot and Python services that run on it, with security built in. MCA student at VIVA Institute of Technology, Mumbai.',
+  availability: 'OPEN TO CLOUD & DEVOPS ROLES',
+  recruiterFacts: [
+    { label: 'Target roles', value: 'Cloud Engineer · DevOps · Cloud Support' },
+    { label: 'Certified', value: 'AWS Solutions Architect – Associate' },
+    { label: 'Experience', value: '1 yr Cloud Analyst' },
+    { label: 'Based in', value: 'Mumbai, India' },
+  ],
   resumeUrl: '/Abhay_Dinesh_Naik_Resume.pdf',
   resumeFileName: 'Abhay_Dinesh_Naik_Resume.pdf',
   socials: {
@@ -44,9 +50,9 @@ export const ABOUT_BIO = {
   paragraphOneAfterDropCap:
     '’m an AWS Cloud Engineer and Cloud Analyst with one year of industry experience monitoring cloud workloads, troubleshooting network issues, and keeping production environments reliable. Certified as an AWS Solutions Architect – Associate and AWS Certified AI Practitioner, I focus on bridging resilient cloud architecture with clean software engineering.',
   paragraphTwo:
-    'Currently pursuing my MCA at VIVA Institute of Technology, I build full-stack web and mobile applications using Java, Spring Boot, Python, React.js, Flutter, and Firebase. Beyond core coursework, I enjoy building practical tools across API security, AWS FinOps, and applied AI/ML—backed by Fortinet NSE and Forage cybersecurity credentials.',
+    'Currently pursuing my MCA at VIVA Institute of Technology, I build cloud infrastructure as code with Terraform, ship containers to ECS through GitHub Actions, and automate cost and security checks with Lambda. I also build full-stack apps in Java, Spring Boot, Python, React.js and Flutter, and security tools backed by Fortinet NSE and Forage cybersecurity credentials.',
   highlights: [
-    { label: 'Primary Focus', value: 'AWS Cloud · Full-Stack · AppSec' },
+    { label: 'Primary Focus', value: 'AWS Cloud · DevOps · Cloud Security' },
     { label: 'Core Certs', value: 'AWS SAA · AI Practitioner · Fortinet NSE' },
     { label: 'Current Track', value: 'MCA @ VIVA Institute (2025–Present)' },
     { label: 'Based In', value: 'Goregaon, Mumbai, India' },
@@ -106,6 +112,10 @@ export const SKILLS = [
   { name: 'Google Cloud (GCP)', category: 'cloud', level: 'Working', tag: 'Cloud Platform', usage: 'Multi-cloud compute & service environments' },
   { name: 'Linux', category: 'cloud', level: 'Core', tag: 'OS & Servers', usage: 'Server diagnostics, shell troubleshooting & monitoring' },
   { name: 'Wireshark', category: 'cloud', level: 'Proficient', tag: 'Network Analysis', usage: 'Packet inspection & network connectivity triage' },
+  { name: 'Terraform', category: 'cloud', level: 'Working', tag: 'Infrastructure as Code', usage: '3-Tier HA Architecture · ECS Fargate Pipeline · Cost Guardian' },
+  { name: 'Docker & Amazon ECS', category: 'cloud', level: 'Working', tag: 'Containers', usage: 'Spring Boot on ECS Fargate with ALB & autoscaling' },
+  { name: 'AWS Lambda & Serverless', category: 'cloud', level: 'Working', tag: 'Serverless', usage: 'AWS Cost & Security Guardian (EventBridge, DynamoDB, SNS)' },
+  { name: 'GitHub Actions CI/CD', category: 'cloud', level: 'Working', tag: 'DevOps', usage: 'Test → build → push to ECR → deploy, with OIDC (no stored keys)' },
 
   // Frontend & Mobile
   { name: 'Flutter', category: 'frontend', level: 'Core', tag: 'Cross-Platform', usage: 'Car Parking App · Responsive cross-platform mobile UI' },
@@ -133,6 +143,79 @@ export const SKILLS = [
 ];
 
 export const FEATURED_PROJECTS = [
+  {
+    id: 'ecs-fargate-springboot-cicd',
+    title: 'Spring Boot on ECS Fargate',
+    subtitle: 'Containerised Java API with Terraform & Keyless CI/CD',
+    category: 'AWS Cloud · DevOps',
+    group: 'cloud-ai',
+    accent: 'sky',
+    description:
+      'Production-style delivery pipeline: every push to main is tested, built into a Docker image, pushed to Amazon ECR and rolled out to ECS Fargate behind an Application Load Balancer, with automatic rollback if the new version fails health checks.',
+    highlights: [
+      'Terraform provisions the VPC across 2 AZs, ALB, ECR, ECS cluster & service, CPU target-tracking autoscaling (2→6 tasks) and a 5xx alarm.',
+      'GitHub Actions signs in to AWS through OIDC with a role limited to one repo’s main branch, so no AWS keys are stored anywhere.',
+      'Spring Boot 3 API with validation, RFC 7807 errors, Actuator readiness probes and graceful shutdown; multi-stage, non-root Docker image.',
+    ],
+    techStack: ['AWS ECS Fargate', 'Terraform', 'Docker', 'GitHub Actions', 'Java 17 · Spring Boot'],
+    repoUrl: 'https://github.com/ChampOP008/ecs-fargate-springboot-cicd',
+    mockupType: 'ecs',
+  },
+  {
+    id: 'aws-3tier-ha-terraform',
+    title: '3-Tier HA Architecture',
+    subtitle: 'Multi-AZ Web · App · Database Tiers as Terraform Modules',
+    category: 'AWS Cloud · IaC',
+    group: 'cloud-ai',
+    accent: 'emerald',
+    description:
+      'Reusable Terraform modules for the classic web → app → database architecture that survives the loss of an Availability Zone, scales on CPU, keeps the database off the internet and needs no SSH keys.',
+    highlights: [
+      'Three subnet tiers across 2 AZs; ALB → Auto Scaling Group → RDS MySQL Multi-AZ with security groups chained by reference, not IP ranges.',
+      'Hardened by default: IMDSv2 only, encrypted EBS & RDS, TLS-only MySQL, RDS-managed password in Secrets Manager, SSM Session Manager instead of SSH.',
+      'Rolling instance refresh, CloudWatch alarms & dashboard, VPC Flow Logs, and a CI pipeline running fmt, validate, TFLint and Checkov.',
+    ],
+    techStack: ['Terraform Modules', 'VPC · ALB · ASG', 'RDS Multi-AZ', 'CloudWatch', 'Checkov'],
+    repoUrl: 'https://github.com/ChampOP008/aws-3tier-ha-terraform',
+    mockupType: 'threetier',
+  },
+  {
+    id: 'aws-cost-security-guardian',
+    title: 'AWS Cost & Security Guardian',
+    subtitle: 'Serverless Daily Scanner for Wasted Spend & Risky Settings',
+    category: 'AWS Serverless · FinOps',
+    group: 'cloud-ai',
+    accent: 'violet',
+    description:
+      'Serverless scanner that checks an AWS account every morning for open admin ports, unencrypted or orphaned EBS volumes, idle EC2, unused Elastic IPs and missing cost tags, then emails a ranked summary with estimated monthly waste.',
+    highlights: [
+      'EventBridge → Python Lambda → DynamoDB (30-day TTL) → SNS email, plus an IAM-authenticated API Gateway endpoint for the latest findings.',
+      'Least-privilege, read-only IAM: the scanner can only Describe resources, write one table and publish to one topic.',
+      'Checks are unit-tested against moto-mocked AWS; CI runs pytest, Terraform validate and a Checkov IaC security scan.',
+    ],
+    techStack: ['AWS Lambda', 'EventBridge', 'DynamoDB', 'Python · boto3', 'Terraform'],
+    repoUrl: 'https://github.com/ChampOP008/aws-cost-security-guardian',
+    mockupType: 'guardian',
+  },
+  {
+    id: 'cloudpulse-aws',
+    title: 'CloudPulse AWS',
+    subtitle: 'AWS FinOps, Cost & IAM Security Analyzer',
+    category: 'AWS Cloud · FinOps',
+    group: 'cloud-ai',
+    accent: 'sky',
+    description:
+      'Interactive AWS workload cost estimator and Cloud Analyst diagnostics console across EC2, RDS, S3, Lambda, and NAT Gateway with IAM & Security Group auditing.',
+    highlights: [
+      'Calculates regional AWS monthly & annual spend across ap-south-1 (Mumbai), us-east-1, and eu-west-1.',
+      'Detects underutilized compute/database tiers, single-AZ RDS risks, and S3 Intelligent-Tiering savings.',
+      'Audits IAM JSON policies and Security Group rules for wildcard (*:*) permissions and 0.0.0.0/0 port exposure.',
+    ],
+    techStack: ['AWS Architecture', 'FinOps', 'React', 'IAM Audit'],
+    repoUrl: 'https://github.com/ChampOP008/cloudpulse-aws',
+    liveUrl: 'https://cloudpulse-aws-abhay.netlify.app',
+    mockupType: 'aws',
+  },
   {
     id: 'cyberguard-soc',
     title: 'CyberGuard SOC',
@@ -265,25 +348,6 @@ export const FEATURED_PROJECTS = [
     repoUrl: 'https://github.com/ChampOP008/api-sentinel',
     liveUrl: 'https://api-sentinel-abhay.netlify.app',
     mockupType: 'security',
-  },
-  {
-    id: 'cloudpulse-aws',
-    title: 'CloudPulse AWS',
-    subtitle: 'AWS FinOps, Cost & IAM Security Analyzer',
-    category: 'AWS Cloud · FinOps',
-    group: 'cloud-ai',
-    accent: 'sky',
-    description:
-      'Interactive AWS workload cost estimator and Cloud Analyst diagnostics console across EC2, RDS, S3, Lambda, and NAT Gateway with IAM & Security Group auditing.',
-    highlights: [
-      'Calculates regional AWS monthly & annual spend across ap-south-1 (Mumbai), us-east-1, and eu-west-1.',
-      'Detects underutilized compute/database tiers, single-AZ RDS risks, and S3 Intelligent-Tiering savings.',
-      'Audits IAM JSON policies and Security Group rules for wildcard (*:*) permissions and 0.0.0.0/0 port exposure.',
-    ],
-    techStack: ['AWS Architecture', 'FinOps', 'React', 'IAM Audit'],
-    repoUrl: 'https://github.com/ChampOP008/cloudpulse-aws',
-    liveUrl: 'https://cloudpulse-aws-abhay.netlify.app',
-    mockupType: 'aws',
   },
   {
     id: 'neurascan-ml',

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Download } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import ParticleCanvas from './ParticleCanvas';
 import LanyardBadge from './LanyardBadge';
@@ -125,6 +125,15 @@ export default function Hero({ isDark = true }) {
               </a>
 
               <a
+                href={PROFILE.resumeUrl}
+                download={PROFILE.resumeFileName}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-sm font-semibold text-emerald-700 transition hover:-translate-y-0.5 hover:bg-emerald-500/20 dark:text-emerald-300"
+              >
+                <Download className="h-4 w-4" />
+                Resume (PDF)
+              </a>
+
+              <a
                 href="#contact"
                 className="group inline-flex items-center gap-3 rounded-full bg-slate-900 py-2 pr-2 pl-5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 dark:bg-white dark:text-slate-950"
               >
@@ -134,6 +143,25 @@ export default function Hero({ isDark = true }) {
                 </span>
               </a>
             </motion.div>
+
+            {/* Recruiter snapshot: the facts a recruiter screens for, readable in 5 seconds */}
+            <motion.dl
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.4 }}
+              className="mt-8 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-4 dark:border-white/10 dark:bg-white/10"
+            >
+              {PROFILE.recruiterFacts.map((fact) => (
+                <div key={fact.label} className="bg-white/90 px-3.5 py-3 dark:bg-[#0b100e]/90">
+                  <dt className="font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase dark:text-zinc-500">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-[13px] leading-snug font-semibold text-slate-900 dark:text-white">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </motion.dl>
           </div>
 
           {/* Right Column: Interactive Hanging Lanyard ID Card */}

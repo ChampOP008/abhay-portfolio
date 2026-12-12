@@ -12,15 +12,18 @@ import {
   ExternalLink,
   Film,
   FolderGit2,
+  GitBranch,
   GitFork,
   Github,
   Globe,
   KeyRound,
+  Layers,
   Link2,
   Network,
   ParkingSquare,
   Pause,
   Play,
+  Radar,
   Shield,
   ShieldAlert,
   ShieldCheck,
@@ -64,7 +67,7 @@ const ACCENT_MAP = {
 const PROJECT_FILTERS = [
   { id: 'all', label: 'All Projects' },
   { id: 'cybersecurity', label: 'Cybersecurity & SOC' },
-  { id: 'cloud-ai', label: 'AWS Cloud & AI/ML' },
+  { id: 'cloud-ai', label: 'AWS Cloud, DevOps & AI' },
   { id: 'fullstack-mobile', label: 'Full-Stack & Mobile' },
 ];
 
@@ -833,6 +836,104 @@ function ProjectMockup({ type, tall = false }) {
         <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
           <span>HAR Parser + Live Probe + JWT</span>
           <span className="text-emerald-300">OWASP API Audit</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'ecs') {
+    const steps = ['mvn verify', 'docker build', 'push → ECR', 'deploy → ECS'];
+    return (
+      <div className={`relative flex ${heightCls} flex-col justify-between overflow-hidden rounded-2xl border border-sky-500/25 bg-gradient-to-br from-[#060b14] via-[#0a1626] to-[#0a1f33] text-white`}>
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300">
+            <GitBranch className="h-4 w-4" />
+            CI/CD · main → ap-south-1
+          </span>
+          <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+            OIDC · no keys
+          </span>
+        </div>
+        <div className="grid grid-cols-4 gap-1.5 font-mono text-[10px] sm:text-[11px]">
+          {steps.map((step) => (
+            <div key={step} className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-1.5 py-2 text-center text-emerald-200">
+              <CheckCircle2 className="mx-auto mb-1 h-3.5 w-3.5 text-emerald-300" />
+              {step}
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+          <span>ALB → 2–6 Fargate tasks · 2 AZs</span>
+          <span className="text-sky-300">auto-rollback</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'threetier') {
+    const tiers = [
+      { label: 'Web · ALB', detail: 'public subnets', cls: 'border-sky-400/30 bg-sky-500/10 text-sky-200' },
+      { label: 'App · Auto Scaling EC2', detail: 'private · IMDSv2 · SSM', cls: 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200' },
+      { label: 'DB · RDS MySQL Multi-AZ', detail: 'isolated · encrypted', cls: 'border-violet-400/30 bg-violet-500/10 text-violet-200' },
+    ];
+    return (
+      <div className={`relative flex ${heightCls} flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#060c0b] via-[#0a1714] to-[#0b1a24] text-white`}>
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-300">
+            <Layers className="h-4 w-4" />
+            VPC 10.30.0.0/16 · 2 AZs
+          </span>
+          <span className="rounded-full bg-sky-400/20 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+            terraform apply
+          </span>
+        </div>
+        <div className="space-y-1.5 font-mono text-[11px]">
+          {tiers.map((tier) => (
+            <div key={tier.label} className={`flex items-center justify-between rounded-lg border px-3 py-1.5 ${tier.cls}`}>
+              <span>{tier.label}</span>
+              <span className="text-slate-400">{tier.detail}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+          <span>network · app · database modules</span>
+          <span className="text-emerald-300">AZ-failure tolerant</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === 'guardian') {
+    const rows = [
+      { sev: 'HIGH', text: 'SSH :22 open to 0.0.0.0/0', cost: '', cls: 'text-rose-300' },
+      { sev: 'MED', text: '100 GiB gp3 volume unattached', cost: '$8.00/mo', cls: 'text-amber-300' },
+      { sev: 'LOW', text: 'Elastic IP not associated', cost: '$3.65/mo', cls: 'text-sky-300' },
+    ];
+    return (
+      <div className={`relative flex ${heightCls} flex-col justify-between overflow-hidden rounded-2xl border border-violet-500/25 bg-gradient-to-br from-[#0b0914] via-[#120f22] to-[#0d1526] text-white`}>
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-violet-300">
+            <Radar className="h-4 w-4" />
+            GUARDIAN · daily 09:00 IST
+          </span>
+          <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+            read-only IAM
+          </span>
+        </div>
+        <div className="space-y-1.5 font-mono text-[11px]">
+          {rows.map((row) => (
+            <div key={row.text} className="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5">
+              <span className="truncate">
+                <span className={`mr-2 font-bold ${row.cls}`}>{row.sev}</span>
+                {row.text}
+              </span>
+              <span className="shrink-0 text-emerald-300">{row.cost}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+          <span>Lambda · EventBridge · DynamoDB · SNS</span>
+          <span className="text-violet-300">FinOps + SecOps</span>
         </div>
       </div>
     );
