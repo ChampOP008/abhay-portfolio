@@ -296,7 +296,7 @@ export const FEATURED_PROJECTS = [
     ],
     techStack: ['Python', 'TypeScript', 'Wireshark / PCAP', 'React', 'Docker'],
     repoUrl: 'https://github.com/ChampOP008/netpulse-packet-analyzer',
-    liveUrl: 'https://netpulse-analyzer-abhay.netlify.app',
+    liveUrl: 'https://netpulse-analyzer-v2-abhay.netlify.app',
     imageUrl: '/projects/netpulse-packet-analyzer.png',
     mockupType: 'netpulse',
   },
