@@ -217,6 +217,25 @@ export const FEATURED_PROJECTS = [
     mockupType: 'aws',
   },
   {
+    id: 'mini-soc-web',
+    title: 'MINI SOC (SIEM & SOAR)',
+    subtitle: 'Real-Time SIEM, Detection Rules & Incident Response Console',
+    category: 'Cybersecurity · SOC',
+    group: 'cybersecurity',
+    accent: 'rose',
+    description:
+      'Live Security Operations Center web platform ingesting Windows Event Logs and HTTP JSON telemetry over Server-Sent Events, featuring Sigma-inspired pattern/threshold rules, Esri/Leaflet threat map, IOC risk scoring, and NIST IR playbooks.',
+    highlights: [
+      'Evaluates stateless regex & stateful sliding-window threshold rules (T1110 Brute Force, T1046 Port Scan, T1059.001 PowerShell) with live dry-run testing.',
+      'Slide-over Investigation Drawer automatically decodes UTF-16LE Base64 PowerShell payloads and correlates IOC IP reputation (0–100 risk score).',
+      'Includes Discord/Telegram alert forwarding, Perimeter IP Blocklist, PowerShell WinEvent shipper, and Markdown/PDF incident report exports.',
+    ],
+    techStack: ['Node.js 22', 'SSE', 'MITRE ATT&CK', 'Leaflet', 'PowerShell'],
+    repoUrl: 'https://github.com/ChampOP008/mini-soc-web',
+    liveUrl: 'https://mini-soc-web.onrender.com',
+    mockupType: 'minisoc',
+  },
+  {
     id: 'cyberguard-soc',
     title: 'CyberGuard SOC',
     subtitle: '5-in-1 Enterprise Threat Intelligence & AppSec Platform',

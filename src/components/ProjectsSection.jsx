@@ -625,6 +625,36 @@ export default function ProjectsSection() {
 function ProjectMockup({ type, tall = false }) {
   const heightCls = tall ? 'h-64 sm:h-72 p-6' : 'h-40 p-4';
 
+  if (type === 'minisoc') {
+    return (
+      <div className={`relative flex ${heightCls} flex-col justify-between overflow-hidden rounded-2xl border border-rose-500/25 bg-gradient-to-br from-[#070b14] via-[#0f1728] to-[#1a0b14] text-white`}>
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-rose-300">
+            <Shield className="h-4 w-4" />
+            MINI SOC · LIVE SIEM CONSOLE
+          </span>
+          <span className="rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+            ● LIVE SSE
+          </span>
+        </div>
+        <div className="space-y-2 font-mono text-[11px]">
+          <div className="flex items-center justify-between rounded-lg bg-rose-500/15 px-3 py-2 text-rose-200">
+            <span>T1059.001 · Decoded: IEX (New-Object</span>
+            <span>CRITICAL</span>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-slate-300">
+            <span>IOC 45.155.205.91 · Risk 100/100</span>
+            <span className="text-emerald-300">BLOCKED</span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between font-mono text-[11px] text-slate-400">
+          <span>Collect → Detect → Alert → Investigate → Respond</span>
+          <span className="text-rose-300">NIST Playbooks</span>
+        </div>
+      </div>
+    );
+  }
+
   if (type === 'soc') {
     return (
       <div className={`relative flex ${heightCls} flex-col justify-between overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#060913] via-[#091221] to-[#061c17] text-white`}>
