@@ -1,0 +1,15 @@
+<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pwcGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+  </defs>
+  <polygon points="90,8 164,49 164,131 90,172 16,131 16,49" fill="#0b1220" stroke="url(#pwcGrad)" stroke-width="4" />
+  <polygon points="90,18 155,54 155,126 90,162 25,126 25,54" fill="none" stroke="#f97316" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="44" y="42" width="92" height="14" rx="4" fill="#f97316" fill-opacity="0.18" />
+  <text x="90" y="52" text-anchor="middle" fill="#fdba74" font-family="ui-monospace,monospace" font-size="9" font-weight="700" letter-spacing="1.2">FORAGE · 2026</text>
+  <text x="90" y="95" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="30" font-weight="900">PwC</text>
+  <text x="90" y="116" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="9.5" font-weight="600">CYBER CONSULTING</text>
+  <path d="M78 134l7 7 17-16" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

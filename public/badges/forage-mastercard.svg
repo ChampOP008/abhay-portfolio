@@ -1,0 +1,16 @@
+<svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mcGrad" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <polygon points="90,8 164,49 164,131 90,172 16,131 16,49" fill="#120b10" stroke="url(#mcGrad)" stroke-width="4" />
+  <polygon points="90,18 155,54 155,126 90,162 25,126 25,54" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="44" y="42" width="92" height="14" rx="4" fill="#f59e0b" fill-opacity="0.18" />
+  <text x="90" y="52" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="9" font-weight="700" letter-spacing="1.2">FORAGE · 2026</text>
+  <circle cx="76" cy="84" r="16" fill="#eb001b" fill-opacity="0.9" />
+  <circle cx="104" cy="84" r="16" fill="#f79e1b" fill-opacity="0.88" />
+  <text x="90" y="116" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13" font-weight="800">MASTERCARD</text>
+  <text x="90" y="131" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="8.5" font-weight="600">THREAT &amp; RISK SIM</text>
+</svg>
