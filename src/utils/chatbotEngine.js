@@ -110,14 +110,14 @@ export function generateBotReply(rawInput) {
   }
 
   // Education & Certifications
-  if (matchAny(q, ['education', 'degree', 'mca', 'bsc', 'college', 'viva', 'dahanukar', 'cert', 'forage', 'pwc', 'datacom', 'mastercard', 'credly', 'fortinet', 'nse', 'practitioner', 'solutions architect', 'security'])) {
+  if (matchAny(q, ['education', 'degree', 'mca', 'bsc', 'college', 'viva', 'dahanukar', 'cert', 'forage', 'pwc', 'datacom', 'mastercard', 'credly', 'fortinet', 'nse', 'practitioner', 'solutions architect', 'security', 'azure', 'cisco', 'microsoft', 'ethical hacker'])) {
     const eduText = EDUCATION.map((e) => `• **${e.degree}** — ${e.institution} (${e.period})`).join('\n');
     const featuredCerts = CERTIFICATIONS.slice(0, 6)
       .map((c) => `• **${c.title}** — ${c.issuer} (${c.year})`)
       .join('\n');
     return {
       text: `**Education:**\n${eduText}\n\n**Top Certifications (${CERTIFICATIONS.length} verified badges):**\n${featuredCerts}`,
-      actions: [{ label: 'View All 16 Credentials', href: '#credentials' }],
+      actions: [{ label: `View All ${CERTIFICATIONS.length} Credentials`, href: '#credentials' }],
     };
   }
 

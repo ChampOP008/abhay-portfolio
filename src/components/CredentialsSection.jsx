@@ -94,7 +94,7 @@ export default function CredentialsSection() {
                 Verified Credentials &amp; Official Badges
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                Certified across AWS Cloud, AI &amp; Cybersecurity.
+                Certified across Multi-Cloud, AI &amp; Cybersecurity.
               </h2>
             </motion.div>
 
